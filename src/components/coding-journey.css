@@ -1,0 +1,356 @@
+.coding-journey-section {
+    --cj-gh-0: #f1f5f9;
+    --cj-gh-1: #bfdbfe;
+    --cj-gh-2: #60a5fa;
+    --cj-gh-3: #2563eb;
+    --cj-gh-4: #0756d8;
+
+    --cj-lc-0: #f1f5f9;
+    --cj-lc-1: #fde68a;
+    --cj-lc-2: #fbbf24;
+    --cj-lc-3: #f59e0b;
+    --cj-lc-4: #d97706;
+
+    position: relative;
+    width: 100%;
+    background: #ffffff;
+    color: #111111;
+    overflow-x: clip;
+}
+
+.coding-journey-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+}
+
+@media (min-width: 768px) {
+    .coding-journey-inner {
+        padding: 80px 48px 96px;
+    }
+}
+
+.coding-platform-switcher-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.coding-platform-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 9999px;
+    background: #f8fbff;
+    border: 1px solid #eaeaea;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.coding-platform-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    background: transparent;
+    font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.coding-platform-tab:hover {
+    color: #111111;
+}
+
+.coding-platform-tab:focus-visible {
+    outline: 2px solid #0084ff;
+    outline-offset: 2px;
+}
+
+.coding-active-tab {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: #0084ff;
+    box-shadow: 0 6px 16px rgba(0, 132, 255, 0.26);
+    z-index: 0;
+}
+
+.coding-graph-area {
+    margin-top: 28px;
+}
+
+.coding-graph-card {
+    background: #ffffff;
+    border: 1px solid #eaeaea;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.04);
+}
+
+.coding-graph-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+}
+
+.coding-graph-scroll::-webkit-scrollbar {
+    height: 6px;
+}
+
+.coding-graph-scroll::-webkit-scrollbar-thumb {
+    background: #d5e3f5;
+    border-radius: 9999px;
+}
+
+.coding-gfg-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.coding-stat-card {
+    background: #ffffff;
+    border: 1px solid #eaeaea;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.coding-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 132, 255, 0.25);
+    box-shadow: 0 16px 36px rgba(0, 132, 255, 0.08);
+}
+
+.coding-stat-value {
+    font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: #0084ff;
+}
+
+.coding-stat-label {
+    font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #111111;
+    margin-top: 8px;
+}
+
+.coding-stat-sub {
+    font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12px;
+    color: #666666;
+    margin-top: 4px;
+}
+
+.coding-codolio-live {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 24px;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #eaeaea;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.04);
+}
+
+.coding-codolio-frame {
+    width: 100%;
+    height: 360px;
+    border: 1px solid #eaeaea;
+    border-radius: 14px;
+    background: #f8fbff;
+}
+
+.coding-codolio-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    min-height: 240px;
+    padding: 24px;
+    border-radius: 14px;
+    background: #f8fbff;
+    border: 1px dashed rgba(0, 132, 255, 0.35);
+    color: #444444;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.coding-journey-footer {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+}
+
+.coding-journey-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 9999px;
+    background: #0084ff;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(0, 132, 255, 0.24);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.coding-journey-cta:hover {
+    background: #0070e0;
+    transform: translateY(-1px);
+    box-shadow: 0 14px 32px rgba(0, 132, 255, 0.3);
+}
+
+.coding-journey-cta:focus-visible {
+    outline: 2px solid #0084ff;
+    outline-offset: 3px;
+}
+
+.coding-journey-summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #666666;
+}
+
+/* Reusable ContributionGraph classes */
+.coding-graph-shell {
+    width: max-content;
+    min-width: 100%;
+}
+
+.coding-months {
+    display: grid;
+    font-size: 11px;
+    color: #666666;
+    margin-bottom: 6px;
+}
+
+.coding-graph-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.coding-day-labels {
+    display: flex;
+    flex-direction: column;
+    font-size: 10px;
+    color: #888888;
+    width: 22px;
+    flex-shrink: 0;
+}
+
+.coding-graph-grid {
+    display: flex;
+}
+
+.coding-graph-week {
+    display: flex;
+    flex-direction: column;
+}
+
+.coding-graph-cell {
+    display: block;
+    border-radius: 3px;
+}
+
+.coding-legend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #666666;
+}
+
+.coding-legend-squares {
+    display: flex;
+    gap: 4px;
+}
+
+.coding-legend-squares span {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+@keyframes cj-pulse {
+    0%, 100% {
+        opacity: 0.45;
+    }
+    50% {
+        opacity: 0.9;
+    }
+}
+
+.cj-skeleton-pulse {
+    animation: cj-pulse 1.6s ease-in-out infinite;
+}
+
+@media (max-width: 860px) {
+    .coding-codolio-live {
+        grid-template-columns: 1fr;
+    }
+
+    .coding-journey-footer {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+
+    .coding-journey-summary {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 640px) {
+    .coding-gfg-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .coding-platform-tab {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cj-skeleton-pulse {
+        animation: none;
+    }
+
+    .coding-platform-tab,
+    .coding-stat-card,
+    .coding-journey-cta {
+        transition: none;
+    }
+}
