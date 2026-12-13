@@ -1,0 +1,72 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Geist+Mono:wght@500;600&family=Inter+Tight:wght@400;500;600;700&family=Syne:wght@700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+    scroll-behavior: smooth;
+}
+
+html,
+body {
+    overflow-x: clip;
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    color: #1e1e1e;
+    font-family: "Inter Tight", "Inter Display", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+    font-family: "Inter Tight", "Inter Display", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+}
+
+.font-hand {
+    font-family: "Caveat", "Segoe Script", cursive;
+}
+
+.font-expanded {
+    font-family: "Syne", "Inter Tight", sans-serif;
+}
+
+.font-mono-label {
+    font-family: "Geist Mono", monospace;
+}
+
+.label-caps {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 20px;
+    text-transform: uppercase;
+}
+
+::selection {
+    background: #0281e0;
+    color: #ffffff;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
