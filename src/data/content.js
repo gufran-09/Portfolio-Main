@@ -171,6 +171,23 @@ export const EXPERIENCE = [
         stack: "Next.js · TypeScript · Supabase · Stripe",
     },
     {
+        period: "Jul '26 — Dec '26",
+        category: "Internship",
+        role: "Training Intern",
+        org: "MassMutual",
+        loc: "",
+        icon: "briefcase",
+        overview:
+            "Training Intern at MassMutual (July 2026 – December 2026).",
+        bullets: [],
+        outcomes: [],
+        techItems: [],
+        evidence: [
+            // TODO: Add verified MassMutual internship details or credential link
+        ],
+        stack: "",
+    },
+    {
         period: "Jul '26 — Present",
         category: "Community Leadership",
         logoId: "aws",

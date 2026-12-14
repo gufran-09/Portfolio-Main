@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
     ArrowRight,
+    Briefcase,
     CheckCircle2,
     Cloud,
     MapPin,
@@ -21,6 +22,7 @@ const ICONS = {
     plane: Plane,
     utensils: UtensilsCrossed,
     cloud: Cloud,
+    briefcase: Briefcase,
 };
 
 function StampLogo({ item }) {
