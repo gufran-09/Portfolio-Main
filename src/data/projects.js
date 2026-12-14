@@ -13,7 +13,7 @@ export const PROJECT_IMAGES = {
 
 export const PROJECTS = [
     {
-        slug: "aegis-risk",
+        slug: "loan-sentry",
         num: "01",
         name: "Loan Sentry",
         year: "2026",
@@ -72,7 +72,7 @@ export const PROJECTS = [
         image: PROJECT_IMAGES.aegis,
         cta: "View Case Study",
         link: "https://github.com/gufran-09/Loan-Default-Prediction-System",
-        liveLink: "",
+        liveLink: "https://loansentry.in/",
         evidence: [
             {
                 type: "github",
@@ -210,9 +210,10 @@ export const PROJECTS = [
         desc: "BYO-LLM orchestration platform where users connect OpenAI, Anthropic, and Gemini keys to plan, decompose, and execute dependency-aware subtask waves with live SSE & React Flow graphs.",
         image: PROJECT_IMAGES.cortexOverview,
         cta: "View Case Study",
-        link: "",
-        liveLink: "",
+        link: "https://github.com/Owais010/Cortex-Flow",
+        liveLink: "https://cortex-flow-nu.vercel.app",
         evidence: [
+            { type: "github", label: "GitHub Repo", url: "https://github.com/Owais010/Cortex-Flow" },
             { type: "architecture", label: "Execution Architecture", url: "#architecture" },
         ],
         caseStudy: {
@@ -332,9 +333,10 @@ export const PROJECTS = [
         desc: "Full-stack voice and chat ordering agent for cafes and hospitality venues with faster-whisper speech-to-text, Twilio/SIP webhooks, atomic PostgreSQL order commits, and a live Kitchen Display System.",
         image: PROJECT_IMAGES.vaaniOverview,
         cta: "View Case Study",
-        link: "",
+        link: "https://github.com/gufran-09/Vaani-Voice-Agent",
         liveLink: "",
         evidence: [
+            { type: "github", label: "GitHub Repo", url: "https://github.com/gufran-09/Vaani-Voice-Agent" },
             { type: "architecture", label: "Voice & Kitchen Flow", url: "#architecture" },
         ],
         caseStudy: {
@@ -451,9 +453,10 @@ export const PROJECTS = [
         desc: "Retrieval-Augmented Generation (RAG) chatbot using Spring Boot, React, PostgreSQL, ChromaDB, and Ollama (gemma3:4b + nomic-embed-text) to answer student questions from college PDFs and DOCX handbooks.",
         image: PROJECT_IMAGES.collegeFaqOverview,
         cta: "View Case Study",
-        link: "",
+        link: "https://github.com/gufran-09/College-FAQ-Chatbot",
         liveLink: "",
         evidence: [
+            { type: "github", label: "GitHub Repo", url: "https://github.com/gufran-09/College-FAQ-Chatbot" },
             { type: "architecture", label: "RAG Pipeline", url: "#architecture" },
         ],
         caseStudy: {
