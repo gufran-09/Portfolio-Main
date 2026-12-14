@@ -103,6 +103,13 @@ describe("Experience GSAP Pinned Horizontal Section", () => {
         const firstPanel = container.querySelector('[data-testid="experience-row-1"]');
         expect(firstPanel.textContent).toContain("Scroll to explore");
 
+        const massMutualPanel = container.querySelector('[data-testid="experience-row-3"]');
+        expect(massMutualPanel.textContent).toContain("MassMutual");
+        expect(massMutualPanel.textContent).toContain("Technical Training & Exposure");
+        expect(massMutualPanel.textContent).toContain("Software Engineering");
+        expect(massMutualPanel.textContent).toContain("Cloud Engineering & DevOps");
+        expect(massMutualPanel.textContent).toContain("Artificial Intelligence");
+
         expect(gsap.to).toHaveBeenCalledTimes(1);
         const [, tweenConfig] = gsap.to.mock.calls[0];
         expect(tweenConfig.ease).toBe("none");
