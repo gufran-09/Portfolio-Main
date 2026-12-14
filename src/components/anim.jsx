@@ -3,14 +3,14 @@ import { animate, motion, useInView, useReducedMotion, useScroll, useTransform }
 
 export const EASE = [0.22, 1, 0.36, 1];
 
-export function Separator() {
+export function Separator({ bgClass = "bg-white" }) {
     return (
         <div className="relative mx-auto max-w-[1400px] px-6 md:px-12">
             <div className="relative flex items-center justify-center">
                 <div className="h-px w-full bg-[#EAEAEA]" />
                 <span
                     aria-hidden="true"
-                    className="absolute bg-white px-2 font-mono-label text-xs text-neutral-300 select-none"
+                    className={`absolute px-2 font-mono-label text-xs text-neutral-300 select-none ${bgClass}`}
                 >
                     +
                 </span>
@@ -19,9 +19,17 @@ export function Separator() {
     );
 }
 
-export function SectionLabel({ children }) {
+export function SectionLabel({ children, number }) {
+    const prefersReducedMotion = useReducedMotion();
+
     return (
-        <span className="font-mono-label inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-500">
+        <motion.span
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.5, ease: EASE }}
+            className="font-mono-label inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-500"
+        >
             <svg
                 width="12"
                 height="12"
@@ -35,8 +43,25 @@ export function SectionLabel({ children }) {
                     fill="currentColor"
                 />
             </svg>
+            {number ? <span className="text-[#0084FF]">{number} ·</span> : null}
             {children}
-        </span>
+        </motion.span>
+    );
+}
+
+export function SectionReveal({ children, delay = 0, y = 20, className = "" }) {
+    const prefersReducedMotion = useReducedMotion();
+
+    return (
+        <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.18 }}
+            transition={{ duration: 0.65, ease: EASE, delay }}
+            className={className}
+        >
+            {children}
+        </motion.div>
     );
 }
 
@@ -166,33 +191,5 @@ export function Cloud({ className = "" }) {
         >
             <path d="M510 210H120C70 210 30 172 30 125C30 82 63 47 105 42C122 17 152 0 186 0C226 0 261 23 277 56C291 49 307 45 324 45C368 45 405 76 413 117C423 113 434 111 445 111C492 111 530 147 530 192C530 198 529 204 527 210H510Z" />
         </svg>
-    );
-}
-
-export function ScrollBackdropWord({
-    word,
-    targetRef,
-    sizeClass = "text-[88px] sm:text-[150px] md:text-[220px] lg:text-[300px] xl:text-[350px]",
-    className = "top-1/2 -translate-y-1/2",
-}) {
-    const prefersReducedMotion = useReducedMotion();
-    const { scrollYProgress } = useScroll({
-        target: targetRef,
-        offset: ["start end", "end start"],
-    });
-    const x = useTransform(scrollYProgress, [0, 1], ["24%", "-28%"]);
-
-    return (
-        <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-x-0 z-0 flex justify-center overflow-hidden select-none ${className}`}
-        >
-            <motion.span
-                style={prefersReducedMotion ? undefined : { x }}
-                className={`font-expanded whitespace-nowrap font-extrabold uppercase leading-none tracking-[-0.04em] text-[#D6E8FA] will-change-transform ${sizeClass}`}
-            >
-                {word}
-            </motion.span>
-        </div>
     );
 }
