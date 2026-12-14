@@ -1,0 +1,27 @@
+# File Inventory
+
+- `README.md`
+- `knowledge-base/achievements/achievements.md`
+- `knowledge-base/achievements/certifications.json`
+- `knowledge-base/ai-behavior/conversation-examples.md`
+- `knowledge-base/ai-behavior/system-instructions.md`
+- `knowledge-base/education/academic-journey.md`
+- `knowledge-base/education/education.json`
+- `knowledge-base/experience/internships.md`
+- `knowledge-base/experience/leadership.md`
+- `knowledge-base/faqs/faqs.json`
+- `knowledge-base/metadata/ingestion-notes.md`
+- `knowledge-base/metadata/knowledge-index.json`
+- `knowledge-base/metadata/verification-status.json`
+- `knowledge-base/preferences/engineering-philosophy.md`
+- `knowledge-base/preferences/interests.md`
+- `knowledge-base/profile/biography.md`
+- `knowledge-base/profile/career-goals.md`
+- `knowledge-base/profile/personal-profile.md`
+- `knowledge-base/profile/personality.md`
+- `knowledge-base/projects/project-details-template.md`
+- `knowledge-base/projects/projects.json`
+- `knowledge-base/technical/artificial-intelligence.md`
+- `knowledge-base/technical/backend-engineering.md`
+- `knowledge-base/technical/cloud-native.md`
+- `knowledge-base/technical/programming-skills.json`
