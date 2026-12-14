@@ -1,0 +1,124 @@
+{
+  "projects": [
+    {
+      "id": "cloud-catering",
+      "name": "Cloud Catering",
+      "website": "https://cloudcatering.us",
+      "description": "Website for a US-based catering business serving Somerset, New Jersey.",
+      "business_context": "Business is backed by restaurants including Biryani Adda, Bhavath Bistro, and Pooja Westwind.",
+      "technologies_discussed": [
+        "Next.js",
+        "Supabase",
+        "AWS",
+        "Cloudflare"
+      ],
+      "status": "active_or_recently_developed",
+      "verification_status": "needs_confirmation",
+      "role": "[PLACEHOLDER — confirm exact title and responsibilities]",
+      "contributions": "[PLACEHOLDER]",
+      "architecture": "[PLACEHOLDER]",
+      "outcomes": "[PLACEHOLDER]"
+    },
+    {
+      "id": "flyout-tours",
+      "name": "Flyout Tours",
+      "website": "https://flyouttours.com",
+      "description": "Travel and tours website focused on destinations in the UAE.",
+      "destinations": [
+        "Dubai",
+        "Abu Dhabi",
+        "Sharjah",
+        "Ras Al Khaimah",
+        "Ajman"
+      ],
+      "technologies_discussed": [
+        "Next.js",
+        "Supabase",
+        "Cloudflare",
+        "Hostinger",
+        "Vercel"
+      ],
+      "features_discussed": [
+        "Tours",
+        "Experiences",
+        "Combo offers",
+        "Bookings",
+        "Wishlist",
+        "Cart",
+        "Payment integrations"
+      ],
+      "status": "needs_confirmation",
+      "verification_status": "needs_confirmation",
+      "role": "[PLACEHOLDER]",
+      "contributions": "[PLACEHOLDER]",
+      "outcomes": "[PLACEHOLDER]"
+    },
+    {
+      "id": "code-nexus",
+      "name": "Code Nexus",
+      "description": "Competitive programming tracker intended to unify multiple coding platforms.",
+      "platforms": [
+        "LeetCode",
+        "Codeforces",
+        "CodeChef",
+        "GeeksforGeeks",
+        "HackerRank"
+      ],
+      "status": "idea_or_project_concept",
+      "verification_status": "needs_confirmation",
+      "implementation_details": "[PLACEHOLDER]"
+    },
+    {
+      "id": "agrinova",
+      "name": "Agrinova",
+      "description": "AI-based farmer query support concept associated with Smart India Hackathon problem ID 25076.",
+      "status": "concept_or_hackathon_work",
+      "verification_status": "needs_confirmation",
+      "implementation_details": "[PLACEHOLDER]",
+      "team_and_role": "[PLACEHOLDER]"
+    },
+    {
+      "id": "smart-sos",
+      "name": "Smart SOS Emergency Help Button",
+      "description": "Hardware-oriented emergency help button project.",
+      "status": "needs_confirmation",
+      "verification_status": "needs_confirmation",
+      "hardware_and_software_details": "[PLACEHOLDER]"
+    },
+    {
+      "id": "code-vulnerability-detection",
+      "name": "Static and Dynamic Code Vulnerability Detection Using Graph Neural Networks",
+      "description": "Project concept for code vulnerability detection using Graph Neural Networks and Code Property Graphs.",
+      "technologies_discussed": [
+        "Spring Boot 3",
+        "Java 17",
+        "Python FastAPI",
+        "Joern",
+        "GitHub Actions",
+        "Docker Compose"
+      ],
+      "status": "project_planning_or_development",
+      "verification_status": "needs_confirmation",
+      "architecture": "[PLACEHOLDER — confirm implemented components]",
+      "research_results": "[PLACEHOLDER]"
+    },
+    {
+      "id": "college-faq-chatbot",
+      "name": "College FAQ Chatbot",
+      "description": "Chatbot concept using a Java backend, React frontend, PostgreSQL, ChromaDB, and Ollama.",
+      "technologies_discussed": [
+        "Spring Boot",
+        "Java",
+        "Vite",
+        "React",
+        "PostgreSQL",
+        "ChromaDB",
+        "Docker",
+        "Ollama"
+      ],
+      "status": "needs_confirmation",
+      "verification_status": "needs_confirmation",
+      "implemented_features": "[PLACEHOLDER]"
+    }
+  ]
+}
