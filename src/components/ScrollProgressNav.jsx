@@ -5,7 +5,6 @@ const CHAPTERS = [
     { id: "about", label: "About" },
     { id: "experience", label: "Experience" },
     { id: "work", label: "Projects" },
-    { id: "education", label: "Education" },
     { id: "coding-journey", label: "Coding" },
     { id: "skills", label: "Stack" },
     { id: "beyond", label: "Credentials" },
