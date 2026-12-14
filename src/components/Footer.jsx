@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Download, Github, Linkedin } from "lucide-react";
-import { Cloud, EASE } from "./anim.jsx";
-import { IMAGES, PROFILE } from "../data/content.js";
+import { Cloud } from "./anim.jsx";
+import { PROFILE } from "../data/content.js";
 import ContactForm from "./ContactForm.jsx";
 
 export default function Footer() {
@@ -9,7 +9,7 @@ export default function Footer() {
         <footer
             id="contact"
             data-testid="footer"
-            className="relative overflow-hidden bg-gradient-to-b from-white via-[#5FB0FF] to-[#007AFF] text-white"
+            className="relative overflow-hidden bg-gradient-to-b from-[#FAFBFD] via-[#5FB0FF] to-[#007AFF] text-white"
         >
             <motion.div
                 className="pointer-events-none absolute -left-24 top-28 w-[380px] text-white md:w-[580px]"
@@ -116,22 +116,6 @@ export default function Footer() {
                                 </div>
                             </div>
                         </div>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 28, rotate: -3 }}
-                            whileInView={{ opacity: 1, y: 0, rotate: 1.5 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                            transition={{ duration: 0.85, ease: EASE }}
-                            className="w-full max-w-[380px] overflow-hidden rounded-[22px] border-4 border-white/40 bg-white/20 shadow-[0_24px_60px_rgba(0,40,100,0.28)] backdrop-blur-md"
-                            data-testid="footer-media-card"
-                        >
-                            <img
-                                src={IMAGES.desk}
-                                alt="Engineering workspace"
-                                loading="lazy"
-                                className="aspect-[16/9] w-full object-cover"
-                            />
-                        </motion.div>
                     </div>
 
                     {/* Right column: Compact Contact Form */}
