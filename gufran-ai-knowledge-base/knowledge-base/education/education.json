@@ -1,0 +1,39 @@
+{
+  "education": [
+    {
+      "institution": "Vardhaman College of Engineering",
+      "program": "Bachelor of Technology",
+      "degree": "B.Tech",
+      "department": "Computer Science and Engineering",
+      "start_year": 2024,
+      "expected_end_year": 2028,
+      "status": "pursuing",
+      "verification_status": "verified",
+      "notes": "Currently in the third year according to the latest profile context; confirm academic year before public display."
+    },
+    {
+      "institution": "Sri Chaitanya College",
+      "level": "Intermediate",
+      "classes": "11th–12th",
+      "stream": "MPC",
+      "percentage": 93,
+      "status": "completed",
+      "verification_status": "verified"
+    },
+    {
+      "institution": "Sri Chaitanya School",
+      "level": "School education",
+      "grade_or_percentage": 95,
+      "status": "completed",
+      "verification_status": "verified",
+      "notes": "Confirm whether 95 represents percentage, grade, or another scoring convention before displaying with a % sign."
+    }
+  ],
+  "missing_details": [
+    "B.Tech current CGPA and latest semester",
+    "Intermediate completion year",
+    "School completion year",
+    "Exact interpretation of school score (95%)",
+    "Relevant coursework, academic awards, and extracurricular activities"
+  ]
+}
