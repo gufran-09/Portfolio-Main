@@ -13,7 +13,6 @@ import Projects from "@/components/Projects.jsx";
 import ProjectCaseStudy from "@/components/ProjectCaseStudy.jsx";
 import AboutMe from "@/components/AboutMe.jsx";
 import Experience from "@/components/Experience.jsx";
-import EducationSection from "@/components/EducationSection.jsx";
 import Skills from "@/components/Skills.jsx";
 import CodingJourney from "@/components/CodingJourney.jsx";
 import AchievementsCredentials from "@/components/AchievementsCredentials.jsx";
@@ -208,7 +207,6 @@ function HomePage({ loading }) {
                 <AboutMe />
                 <Experience />
                 <Projects />
-                <EducationSection />
                 <CodingJourney />
                 <Skills />
                 <AchievementsCredentials />
