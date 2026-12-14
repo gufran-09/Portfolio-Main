@@ -1,0 +1,97 @@
+{
+  "professional_positioning": {
+    "primary_title": "Software Engineer",
+    "focus": [
+      "Backend Engineering",
+      "Java and Spring Boot",
+      "Cloud-Native Solutions",
+      "AI-Powered Features"
+    ],
+    "avoid_as_primary_title": "Full Stack Engineer"
+  },
+  "skills": [
+    {
+      "name": "Java",
+      "category": "programming_language",
+      "proficiency": "to_be_filled"
+    },
+    {
+      "name": "Python",
+      "category": "programming_language",
+      "proficiency": "to_be_filled"
+    },
+    {
+      "name": "JavaScript",
+      "category": "programming_language",
+      "proficiency": "to_be_filled"
+    },
+    {
+      "name": "TypeScript",
+      "category": "programming_language",
+      "proficiency": "to_be_filled"
+    },
+    {
+      "name": "Spring Boot",
+      "category": "backend_framework",
+      "proficiency": "to_be_filled"
+    },
+    {
+      "name": "React",
+      "category": "frontend_framework",
+      "proficiency": "to_be_filled"
+    },
+    {
+      "name": "Next.js",
+      "category": "frontend_framework",
+      "proficiency": "to_be_filled"
+    },
+    {
+      "name": "Node.js",
+      "category": "backend_runtime",
+      "proficiency": "to_be_filled"
+    },
+    {
+      "name": "PostgreSQL",
+      "category": "database",
+      "proficiency": "to_be_filled"
+    },
+    {
+      "name": "Supabase",
+      "category": "backend_platform",
+      "proficiency": "to_be_filled"
+    },
+    {
+      "name": "AWS",
+      "category": "cloud",
+      "proficiency": "to_be_filled"
+    },
+    {
+      "name": "Docker",
+      "category": "devops",
+      "proficiency": "to_be_filled"
+    },
+    {
+      "name": "Git and GitHub",
+      "category": "developer_tools",
+      "proficiency": "to_be_filled"
+    },
+    {
+      "name": "ChromaDB",
+      "category": "vector_database",
+      "proficiency": "to_be_filled"
+    },
+    {
+      "name": "Ollama",
+      "category": "local_ai_runtime",
+      "proficiency": "to_be_filled"
+    }
+  ],
+  "proficiency_scale": [
+    "beginner",
+    "intermediate",
+    "advanced",
+    "expert",
+    "to_be_filled"
+  ],
+  "notes": "Technologies are based on prior discussions and may represent exposure, project usage, or learning—not necessarily professional proficiency. Confirm each skill level."
+}
