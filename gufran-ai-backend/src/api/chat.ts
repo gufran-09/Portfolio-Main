@@ -172,8 +172,16 @@ export function createChatHandler(deps: ChatHandlerDeps = {}) {
       const latencyMs = Date.now() - startedAt;
       console.log(
         JSON.stringify({
+          timestamp: new Date().toISOString(),
+          level: "INFO",
+          service: "gufran-ai",
+          environment: process.env.DEPLOY_STAGE || "production",
           event: "gufran_ai_chat_success",
           requestId,
+          route: path,
+          method,
+          statusCode: 200,
+          durationMs: latencyMs,
           modelId: config.bedrockModelId,
           retrievedChunks: retrieved.length,
           inputTokens: result.usage.inputTokens,
@@ -198,10 +206,17 @@ export function createChatHandler(deps: ChatHandlerDeps = {}) {
       if (err instanceof BedrockServiceError) {
         console.warn(
           JSON.stringify({
+            timestamp: new Date().toISOString(),
+            level: "WARN",
+            service: "gufran-ai",
+            environment: process.env.DEPLOY_STAGE || "production",
             event: "gufran_ai_bedrock_error",
             requestId,
-            code: err.code,
+            route: path,
+            method,
+            code: String(err.code).replace(/[\r\n]/g, ""),
             statusCode: err.statusCode,
+            durationMs: latencyMs,
             latencyMs,
           })
         );
@@ -209,8 +224,16 @@ export function createChatHandler(deps: ChatHandlerDeps = {}) {
       }
       console.error(
         JSON.stringify({
+          timestamp: new Date().toISOString(),
+          level: "ERROR",
+          service: "gufran-ai",
+          environment: process.env.DEPLOY_STAGE || "production",
           event: "gufran_ai_unhandled_error",
           requestId,
+          route: path,
+          method,
+          statusCode: 500,
+          durationMs: latencyMs,
           latencyMs,
         })
       );
