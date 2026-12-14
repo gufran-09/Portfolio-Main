@@ -12,7 +12,7 @@ export default function Skills() {
             <div className="mx-auto max-w-[1320px] px-6 pb-16 pt-14 md:px-12 md:pb-24 md:pt-20">
                 <div className="grid gap-8 md:grid-cols-[220px_1fr] md:gap-12">
                     <div className="pt-2">
-                        <SectionLabel>Technical Focus</SectionLabel>
+                        <SectionLabel number="07">Technical Focus</SectionLabel>
                     </div>
 
                     <div>
@@ -41,10 +41,10 @@ export default function Skills() {
                                             ? { duration: 0 }
                                             : { duration: 0.55, ease: EASE, delay: idx * 0.05 }
                                     }
-                                    className={`rounded-2xl border p-6 transition-colors duration-300 ${
+                                    className={`rounded-[20px] p-6 transition-colors duration-300 ${
                                         group.featured
-                                            ? "border-[#DCEEFF] bg-[#F8FBFF] shadow-[0_12px_32px_rgba(0,132,255,0.05)]"
-                                            : "border-[#EAEAEA] bg-white shadow-[0_10px_28px_rgba(0,0,0,0.03)]"
+                                            ? "bg-[#F8FBFF] shadow-[0_10px_30px_rgba(0,132,255,0.05)]"
+                                            : "bg-[#FAFBFD] shadow-[0_8px_24px_rgba(15,23,42,0.04)]"
                                     } ${group.spanClass}`}
                                 >
                                     <div className="flex items-start justify-between gap-3">
@@ -65,7 +65,7 @@ export default function Skills() {
                                         {group.items.map((item) => (
                                             <div
                                                 key={item.id}
-                                                className="group flex items-center gap-2.5 rounded-xl border border-[#EAEAEA] bg-white px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0084FF]/40 hover:bg-[#F4F9FF] hover:shadow-[0_6px_18px_rgba(0,132,255,0.08)]"
+                                                className="group flex items-center gap-2.5 rounded-xl bg-white/90 px-3 py-2.5 shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_8px_20px_rgba(0,132,255,0.10)]"
                                             >
                                                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#FAFAFA] transition-transform duration-200 group-hover:scale-110 group-hover:bg-white">
                                                     <TechLogo id={item.id} className="h-4.5 w-4.5" />
