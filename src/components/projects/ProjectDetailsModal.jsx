@@ -357,21 +357,17 @@ export default function ProjectDetailsModal({ project, onClose }) {
                             </div>
 
                             <div className="flex flex-wrap items-center gap-2.5 self-start lg:shrink-0">
-                                {project.status ? (
-                                    <span
-                                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
-                                            isProduction
-                                                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                                                : "border-[#DCEEFF] bg-[#F4F9FF] text-[#0066CC]"
-                                        }`}
+                                {project.liveLink ? (
+                                    <a
+                                        href={project.liveLink}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0084FF] px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(0,132,255,0.28)] transition-colors hover:bg-[#0070E0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0084FF]"
                                     >
-                                        <span
-                                            className={`h-1.5 w-1.5 rounded-full ${
-                                                isProduction ? "bg-emerald-500" : "bg-[#0084FF]"
-                                            }`}
-                                        />
-                                        {project.status}
-                                    </span>
+                                        <ExternalLink size={14} />
+                                        <span>Live Link</span>
+                                        <ArrowUpRight size={13} />
+                                    </a>
                                 ) : null}
 
                                 {project.link ? (
@@ -383,19 +379,6 @@ export default function ProjectDetailsModal({ project, onClose }) {
                                     >
                                         <Github size={14} />
                                         <span>View Code</span>
-                                    </a>
-                                ) : null}
-
-                                {project.liveLink ? (
-                                    <a
-                                        href={project.liveLink}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0084FF] px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(0,132,255,0.28)] transition-colors hover:bg-[#0070E0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0084FF]"
-                                    >
-                                        <ExternalLink size={14} />
-                                        <span>Live Demo</span>
-                                        <ArrowUpRight size={13} />
                                     </a>
                                 ) : null}
 
@@ -573,8 +556,8 @@ export default function ProjectDetailsModal({ project, onClose }) {
                                     </div>
                                 </div>
 
-                                {/* Middle 3-column: Project Overview + My Contribution + Tech Stack */}
-                                <div className="grid gap-5 md:grid-cols-3">
+                                {/* Bottom 2-column: Project Overview + Project Details */}
+                                <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
                                     <div className="rounded-2xl border border-[#E5ECF4] bg-white p-5 shadow-xs">
                                         <div className="flex items-center gap-2">
                                             <Target size={16} className="text-[#0084FF]" />
@@ -585,70 +568,34 @@ export default function ProjectDetailsModal({ project, onClose }) {
                                         <p className="mt-3 text-xs leading-relaxed text-[#4B5563] sm:text-[13px]">
                                             {project.caseStudy?.overview || project.desc}
                                         </p>
-                                    </div>
-
-                                    <div className="rounded-2xl border border-[#E5ECF4] bg-white p-5 shadow-xs">
-                                        <div className="flex items-center gap-2">
-                                            <User size={16} className="text-[#0084FF]" />
-                                            <h3 className="font-display text-sm font-bold text-[#111827]">
-                                                My Contribution
-                                            </h3>
-                                        </div>
-                                        <ul className="mt-3 space-y-2">
-                                            {contributions.slice(0, 4).map((item, idx) => (
-                                                <li
-                                                    key={idx}
-                                                    className="flex items-start gap-2 text-xs leading-relaxed text-[#4B5563]"
-                                                >
-                                                    <CheckCircle2
-                                                        size={14}
-                                                        className="mt-0.5 shrink-0 text-[#0084FF]"
-                                                        aria-hidden="true"
-                                                    />
-                                                    <span>{item}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-
-                                    <div className="rounded-2xl border border-[#E5ECF4] bg-white p-5 shadow-xs">
-                                        <div className="flex items-center gap-2">
-                                            <Layers size={16} className="text-[#0084FF]" />
-                                            <h3 className="font-display text-sm font-bold text-[#111827]">
-                                                Tech Stack
-                                            </h3>
-                                        </div>
-                                        <div className="mt-3 flex flex-wrap gap-2">
-                                            {(project.stackItems || []).map((tech) => (
-                                                <span
-                                                    key={tech.id}
-                                                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5ECF4] bg-[#F8FBFF] px-2.5 py-1.5 text-xs font-semibold text-[#111827]"
-                                                >
-                                                    <TechLogo id={tech.id} className="h-3.5 w-3.5" />
-                                                    <span>{tech.name}</span>
-                                                </span>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Bottom 2-column: System Architecture + Project Details */}
-                                <div className="grid gap-5 lg:grid-cols-[1.35fr_0.85fr]">
-                                    <div className="rounded-2xl border border-[#E5ECF4] bg-white p-5 shadow-xs">
-                                        <div className="flex items-center gap-2">
-                                            <Network size={16} className="text-[#0084FF]" />
-                                            <h3 className="font-display text-sm font-bold text-[#111827]">
-                                                System Architecture
-                                            </h3>
-                                        </div>
-                                        <div className="mt-4">
-                                            <ArchitectureDiagram
-                                                lanes={lanes}
-                                                diagramImage={project.caseStudy?.architecture?.diagramImage}
-                                                diagramAlt={project.caseStudy?.architecture?.diagramAlt}
-                                                onEnlarge={setZoomedMedia}
-                                            />
-                                        </div>
+                                        {(project.link || project.liveLink) && (
+                                            <div className="mt-4 flex flex-wrap gap-2">
+                                                {project.link ? (
+                                                    <a
+                                                        href={project.link}
+                                                        target="_blank"
+                                                        rel="noreferrer"
+                                                        className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE5F0] bg-[#F8FBFF] px-3 py-1.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#0084FF]/50 hover:text-[#0066CC]"
+                                                    >
+                                                        <Github size={13} />
+                                                        <span>GitHub</span>
+                                                        <ArrowUpRight size={12} />
+                                                    </a>
+                                                ) : null}
+                                                {project.liveLink ? (
+                                                    <a
+                                                        href={project.liveLink}
+                                                        target="_blank"
+                                                        rel="noreferrer"
+                                                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0084FF] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0070E0]"
+                                                    >
+                                                        <ExternalLink size={13} />
+                                                        <span>Live Demo</span>
+                                                        <ArrowUpRight size={12} />
+                                                    </a>
+                                                ) : null}
+                                            </div>
+                                        )}
                                     </div>
 
                                     <div className="rounded-2xl border border-[#E5ECF4] bg-white p-5 shadow-xs">
@@ -717,6 +664,25 @@ export default function ProjectDetailsModal({ project, onClose }) {
                                                             className="inline-flex items-center gap-1 font-semibold text-[#0084FF] hover:underline"
                                                         >
                                                             <span>GitHub</span>
+                                                            <ExternalLink size={12} />
+                                                        </a>
+                                                    </dd>
+                                                </div>
+                                            )}
+                                            {project.liveLink && (
+                                                <div className="flex items-center justify-between gap-3 pt-1">
+                                                    <dt className="inline-flex items-center gap-2 text-[#606B7A]">
+                                                        <ExternalLink size={14} className="text-[#0084FF]" />
+                                                        Live Link
+                                                    </dt>
+                                                    <dd>
+                                                        <a
+                                                            href={project.liveLink}
+                                                            target="_blank"
+                                                            rel="noreferrer"
+                                                            className="inline-flex items-center gap-1 font-semibold text-[#0084FF] hover:underline"
+                                                        >
+                                                            <span>Live Site</span>
                                                             <ExternalLink size={12} />
                                                         </a>
                                                     </dd>
