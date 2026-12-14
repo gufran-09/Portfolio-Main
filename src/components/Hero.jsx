@@ -63,7 +63,9 @@ export default function Hero({ started }) {
                     >
                         <span>{PROFILE.roleLabel}</span>
                         <a
-                            href="#experience"
+                            href="https://flyouttours.com/"
+                            target="_blank"
+                            rel="noreferrer"
                             className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/25 py-1.5 pl-1.5 pr-4 text-white shadow-[0_10px_30px_rgba(0,0,0,0.14)] backdrop-blur-md transition-transform duration-300 hover:-translate-y-0.5 hover:bg-white/35"
                             data-testid="hero-company-chip"
                         >
