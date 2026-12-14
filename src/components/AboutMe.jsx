@@ -120,41 +120,41 @@ export default function AboutMe() {
                     </motion.div>
                 </div>
 
-                {/* Bottom: Clickable measurable evidence + signature */}
+                {/* Bottom: Engineering highlights + signature */}
                 <div
-                    className="mt-10 grid items-end gap-8 border-t border-[#EAEAEA] pt-8 md:mt-12 md:grid-cols-[1fr_1fr_auto] md:gap-10"
+                    className="mt-10 grid items-start gap-8 border-t border-[#EAEAEA] pt-8 md:mt-12 md:grid-cols-[1fr_1fr_auto] md:items-end md:gap-10"
                     data-testid="stats"
                 >
-                    {STATS.map((s) => {
-                        const targetUrl = METRIC_LINKS[s.testid] || "/projects/flyout-tours";
-                        return (
-                            <Link
-                                key={s.title}
-                                to={targetUrl}
-                                data-testid={s.testid}
-                                className="group block rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0084FF]"
-                            >
-                                <div className="flex items-baseline gap-2.5">
-                                    <Counter
-                                        value={s.value}
-                                        suffix={s.suffix}
-                                        testid={`${s.testid}-counter`}
-                                        className="font-inter text-4xl font-bold leading-none tracking-[-0.03em] text-[#0084FF] md:text-[46px]"
-                                    />
-                                    <span className="font-inter text-base font-semibold tracking-[-0.01em] text-[#111827] transition-colors group-hover:text-[#0084FF] md:text-[17px]">
-                                        {s.title}
-                                    </span>
-                                    <ArrowUpRight
-                                        size={14}
-                                        className="text-[#606B7A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0084FF]"
-                                    />
-                                </div>
-                                <p className="mt-1.5 text-[14px] font-normal leading-[1.6] text-[#606B7A] md:text-[15px]">
-                                    {s.desc}
-                                </p>
-                            </Link>
-                        );
-                    })}
+                    {STATS.map((s, idx) => (
+                        <motion.div
+                            key={s.title}
+                            data-testid={s.testid}
+                            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.25 }}
+                            transition={
+                                prefersReducedMotion
+                                    ? { duration: 0 }
+                                    : { duration: 0.5, ease: EASE, delay: idx * 0.08 }
+                            }
+                            className="min-w-0"
+                        >
+                            <div className="flex items-baseline gap-2.5">
+                                <Counter
+                                    value={s.value}
+                                    suffix={s.suffix}
+                                    testid={`${s.testid}-counter`}
+                                    className="font-inter text-4xl font-bold leading-none tracking-[-0.03em] text-[#0084FF] md:text-[46px]"
+                                />
+                                <span className="font-inter text-base font-semibold tracking-[-0.01em] text-[#111827] md:text-[17px]">
+                                    {s.title}
+                                </span>
+                            </div>
+                            <p className="mt-2 max-w-md text-[14px] font-normal leading-[1.6] text-[#606B7A] md:text-[15px]">
+                                {s.desc}
+                            </p>
+                        </motion.div>
+                    ))}
 
                     <div className="md:text-right">
                         <p className="font-inter text-2xl font-semibold italic tracking-[-0.02em] text-[#111827]">
