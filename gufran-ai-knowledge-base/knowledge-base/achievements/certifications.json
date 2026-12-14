@@ -1,0 +1,41 @@
+{
+  "certifications_and_courses": [
+    {
+      "name": "NPTEL Programming in Java",
+      "score": 94,
+      "status": "certificate_reported",
+      "verification_status": "needs_confirmation",
+      "certificate_url": "[PLACEHOLDER]"
+    },
+    {
+      "name": "Infosys Springboard",
+      "type": "Learning platform / courses",
+      "specific_course": "[PLACEHOLDER — provide exact course and completion details]",
+      "verification_status": "to_be_filled"
+    },
+    {
+      "name": "IIIT Delhi Affective Computing",
+      "specific_program_or_course": "[PLACEHOLDER — confirm exact title and completion status]",
+      "verification_status": "needs_confirmation"
+    },
+    {
+      "name": "Harvard CS50",
+      "specific_course": "[PLACEHOLDER — confirm exact CS50 course and completion status]",
+      "verification_status": "needs_confirmation"
+    },
+    {
+      "name": "Internship Studio AI Internship",
+      "specific_achievement": "Six-month AI internship was previously mentioned",
+      "verification_status": "needs_confirmation"
+    }
+  ],
+  "other_achievements": [
+    {
+      "name": "[PLACEHOLDER]",
+      "date": "[PLACEHOLDER]",
+      "description": "[PLACEHOLDER]",
+      "evidence_url": "[PLACEHOLDER]",
+      "verification_status": "to_be_filled"
+    }
+  ]
+}
