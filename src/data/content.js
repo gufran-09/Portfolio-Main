@@ -39,18 +39,18 @@ export const STATEMENT_ACCENT = "real";
 
 export const STATS = [
     {
-        value: 4700,
+        value: 4,
         suffix: "+",
-        title: "Active Users",
-        desc: "Contributed to engineering and maintaining a production travel platform serving thousands of users.",
-        testid: "stat-users",
+        title: "Production Projects",
+        desc: "Built and contributed to real-world applications across backend systems, cloud infrastructure, and AI.",
+        testid: "stat-projects",
     },
     {
-        value: 3,
-        suffix: "",
-        title: "Payment Gateways",
-        desc: "Integrated payment workflows with webhook verification and reliable transaction handling.",
-        testid: "stat-gateways",
+        value: 5,
+        suffix: "+",
+        title: "Engineering Domains",
+        desc: "Backend engineering, databases, cloud, DevOps, and applied AI.",
+        testid: "stat-domains",
     },
 ];
 
@@ -137,8 +137,7 @@ export const EXPERIENCE = [
             { id: "supabase", name: "Supabase" },
         ],
         evidence: [
-            { type: "github", label: "Platform Repository", url: "https://github.com/gufran-09/flyout-tours-hub" },
-            // TODO: Add verified internship/employment letter URL if available
+            { type: "live", label: "flyouttours.com", url: "https://flyouttours.com/" },
         ],
         stack: "Next.js · React · TypeScript · PostgreSQL · Supabase",
     },
@@ -149,6 +148,7 @@ export const EXPERIENCE = [
         org: "FreshTiffin",
         loc: "Remote",
         icon: "utensils",
+        logoSrc: "/assets/images/freshtiffin-logo.png",
         overview:
             "Engineered core subscription, checkout, and admin workflows for a US-based meal-kit platform.",
         bullets: [
@@ -166,24 +166,61 @@ export const EXPERIENCE = [
             { id: "postgresql", name: "PostgreSQL" },
         ],
         evidence: [
-            // TODO: Add FreshTiffin live URL or client reference when public
+            { type: "live", label: "freshtiffin.us", url: "https://freshtiffin.us/" },
         ],
         stack: "Next.js · TypeScript · Supabase · Stripe",
     },
     {
-        period: "Jul '26 — Dec '26",
+        period: "July 2026 – December 2026",
         category: "Internship",
         role: "Training Intern",
         org: "MassMutual",
         loc: "",
         icon: "briefcase",
+        logoSrc: "/assets/images/massmutual-logo.png",
         overview:
-            "Training Intern at MassMutual (July 2026 – December 2026).",
+            "Participated in an employee-led technical training program, gaining exposure to industry software engineering practices across backend development, cloud technologies, DevOps, and Artificial Intelligence.",
+        trainingDomains: [
+            {
+                num: "01",
+                title: "Software Engineering",
+                icon: "code",
+                topics: [
+                    "Backend Development",
+                    "Software Architecture",
+                    "REST APIs",
+                    "Engineering Best Practices",
+                ],
+            },
+            {
+                num: "02",
+                title: "Cloud Engineering & DevOps",
+                icon: "cloud",
+                topics: [
+                    "Cloud Computing",
+                    "AWS Fundamentals",
+                    "Docker & Containerization",
+                    "CI/CD Concepts",
+                    "Deployment & Monitoring",
+                ],
+            },
+            {
+                num: "03",
+                title: "Artificial Intelligence",
+                icon: "cpu",
+                topics: [
+                    "AI/ML Fundamentals",
+                    "Large Language Models (LLMs)",
+                    "Generative AI Concepts",
+                    "AI Engineering Fundamentals",
+                ],
+            },
+        ],
         bullets: [],
         outcomes: [],
         techItems: [],
         evidence: [
-            // TODO: Add verified MassMutual internship details or credential link
+            { type: "live", label: "loansentry.in", url: "https://loansentry.in/" },
         ],
         stack: "",
     },
