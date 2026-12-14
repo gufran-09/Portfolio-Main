@@ -7,6 +7,8 @@ import {
     Briefcase,
     CheckCircle2,
     Cloud,
+    Code2,
+    Cpu,
     MapPin,
     Plane,
     UtensilsCrossed,
@@ -23,6 +25,12 @@ const ICONS = {
     utensils: UtensilsCrossed,
     cloud: Cloud,
     briefcase: Briefcase,
+};
+
+const TRAINING_ICONS = {
+    code: Code2,
+    cloud: Cloud,
+    cpu: Cpu,
 };
 
 function StampLogo({ item }) {
@@ -138,8 +146,53 @@ function ExperiencePanel({ item, index, total, isDesktop = false }) {
                         </div>
                     </div>
 
-                    {/* RIGHT SIDE: Responsibilities, Contributions, Tech Stack, Outcomes, Links */}
+                    {/* RIGHT SIDE: Technical Training & Exposure OR Responsibilities & Tech Stack */}
                     <div className="flex flex-col justify-between gap-5 md:col-span-7">
+                        {item.trainingDomains?.length ? (
+                            <div>
+                                <p className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#606B7A]">
+                                    Technical Training &amp; Exposure
+                                </p>
+                                <div className="mt-3 space-y-2.5">
+                                    {item.trainingDomains.map((domain) => {
+                                        const DomainIcon =
+                                            TRAINING_ICONS[domain.icon] || Code2;
+                                        return (
+                                            <div
+                                                key={domain.num}
+                                                className="rounded-2xl border border-[#EAEFF5] bg-[#F8FBFF]/80 p-3.5"
+                                            >
+                                                <div className="flex items-center gap-2.5">
+                                                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#EBF5FF] text-[#0084FF]">
+                                                        <DomainIcon
+                                                            size={14}
+                                                            aria-hidden="true"
+                                                        />
+                                                    </span>
+                                                    <h4 className="font-display text-sm font-semibold text-[#111827]">
+                                                        <span className="mr-1.5 font-mono-label text-xs font-semibold text-[#0084FF]">
+                                                            {domain.num}.
+                                                        </span>
+                                                        {domain.title}
+                                                    </h4>
+                                                </div>
+                                                <div className="mt-2.5 flex flex-wrap gap-1.5 pl-0 sm:pl-9">
+                                                    {domain.topics.map((topic) => (
+                                                        <span
+                                                            key={topic}
+                                                            className="rounded-lg border border-[#E5ECF4] bg-white px-2.5 py-1 text-xs font-medium text-[#374151]"
+                                                        >
+                                                            {topic}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        ) : null}
+
                         {item.bullets?.length ? (
                             <div>
                                 <p className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#606B7A]">
