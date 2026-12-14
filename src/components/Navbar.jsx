@@ -17,6 +17,7 @@ export default function Navbar() {
     const { scrollY } = useScroll();
     const lastY = useRef(0);
     const [collapsed, setCollapsed] = useState(false);
+    const [activeHref, setActiveHref] = useState("");
 
     useMotionValueEvent(scrollY, "change", (latest) => {
         if (latest < 60) {
@@ -31,6 +32,32 @@ export default function Navbar() {
 
     useEffect(() => {
         lastY.current = window.scrollY || 0;
+    }, []);
+
+    useEffect(() => {
+        if (typeof IntersectionObserver === "undefined") return undefined;
+
+        const sectionIds = ["top", ...NAV_ITEMS.filter((i) => !i.external).map((i) => i.href.slice(1))];
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setActiveHref(entry.target.id === "top" ? "" : `#${entry.target.id}`);
+                    }
+                });
+            },
+            {
+                rootMargin: "-35% 0px -45% 0px",
+                threshold: 0.01,
+            }
+        );
+
+        sectionIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) observer.observe(el);
+        });
+
+        return () => observer.disconnect();
     }, []);
 
     return (
@@ -89,39 +116,47 @@ export default function Navbar() {
                             transition={{ duration: 0.25, ease: EASE }}
                             className="flex items-center gap-0.5 overflow-x-auto pl-1.5 text-[13px] font-medium text-[#333333] lg:gap-1 lg:pl-2 lg:text-sm"
                         >
-                            {NAV_ITEMS.map((item) => (
-                                <a
-                                    key={item.label}
-                                    href={item.href}
-                                    target={item.external ? "_blank" : undefined}
-                                    rel={item.external ? "noreferrer" : undefined}
-                                    onClick={
-                                        item.external
-                                            ? undefined
-                                            : (e) => {
-                                                  e.preventDefault();
-                                                  const target = document.querySelector(item.href);
-                                                  if (target) {
-                                                      target.scrollIntoView({ behavior: "smooth" });
+                            {NAV_ITEMS.map((item) => {
+                                const isActive = !item.external && activeHref === item.href;
+                                return (
+                                    <a
+                                        key={item.label}
+                                        href={item.href}
+                                        data-active={isActive ? "true" : "false"}
+                                        aria-current={isActive ? "location" : undefined}
+                                        target={item.external ? "_blank" : undefined}
+                                        rel={item.external ? "noreferrer" : undefined}
+                                        onClick={
+                                            item.external
+                                                ? undefined
+                                                : (e) => {
+                                                      e.preventDefault();
+                                                      setActiveHref(item.href);
+                                                      const target = document.querySelector(item.href);
+                                                      if (target) {
+                                                          target.scrollIntoView({ behavior: "smooth" });
+                                                      }
+                                                      if (window.location.hash) {
+                                                          window.history.replaceState(
+                                                              null,
+                                                              "",
+                                                              window.location.pathname + window.location.search
+                                                          );
+                                                      }
                                                   }
-                                                  if (window.location.hash) {
-                                                      window.history.replaceState(
-                                                          null,
-                                                          "",
-                                                          window.location.pathname + window.location.search
-                                                      );
-                                                  }
-                                              }
-                                    }
-                                    className={`ui-nav-link shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 hover:bg-black/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0084FF] lg:px-3 ${
-                                        item.external
-                                            ? "hover:text-[#0084FF]"
-                                            : "hover:text-[#111111]"
-                                    }`}
-                                >
-                                    {item.label}
-                                </a>
-                            ))}
+                                        }
+                                        className={`ui-nav-link shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 hover:bg-black/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0084FF] lg:px-3 ${
+                                            item.external
+                                                ? "hover:text-[#0084FF]"
+                                                : isActive
+                                                  ? "text-[#111111]"
+                                                  : "hover:text-[#111111]"
+                                        }`}
+                                    >
+                                        {item.label}
+                                    </a>
+                                );
+                            })}
                         </motion.div>
                     )}
                 </AnimatePresence>
