@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Activity, ArrowUpRight, Code2, Github, Zap } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { InViewBlurLetters, ScrollBackdropWord, SectionLabel, Separator } from "./anim.jsx";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { InViewBlurLetters, SectionLabel, Separator } from "./anim.jsx";
 import { GitHubContributionGraph } from "./GitHubContributionGraph.jsx";
 import { LeetCodeContributionGraph } from "./LeetCodeContributionGraph.jsx";
 import { GfgContributionGraph } from "./GfgContributionGraph.jsx";
@@ -84,7 +84,7 @@ function StatCard({ number, label, sub }) {
 
 function ProfileHeaderStrip({ badge, title, subtitle, rightContent }) {
     return (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#EAEAEA] bg-[#F8FBFF] px-5 py-4">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-4 px-1">
             <div className="flex items-center gap-3">
                 <span
                     className="h-2.5 w-2.5 rounded-full"
@@ -333,8 +333,8 @@ function GfgPanel({ stats, calendar: fetchedCalendar, loading, error }) {
 
     return (
         <div>
-            <div className="flex flex-wrap items-center gap-5 rounded-2xl border border-[#EAEAEA] bg-[#F8FBFF] px-6 py-5">
-                <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-[#0084FF] bg-[#EBF5FF] text-lg font-bold text-[#0084FF]">
+            <div className="mb-4 flex flex-wrap items-center gap-4 px-1">
+                <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[#EBF5FF] text-base font-bold text-[#0084FF] shadow-sm">
                     {showImage ? (
                         <img
                             src={stats.profilePicture}
@@ -353,11 +353,11 @@ function GfgPanel({ stats, calendar: fetchedCalendar, loading, error }) {
                         <h3 className="font-display text-lg font-semibold text-[#111111]">
                             {displayName}
                         </h3>
+                        <span className="font-mono-label text-xs font-medium text-[#0084FF]">
+                            @{displayHandle}
+                        </span>
                     </div>
-                    <p className="font-mono-label text-xs font-medium text-[#0084FF]">
-                        @{displayHandle}
-                    </p>
-                    <p className="mt-1 text-xs text-[#666666]">{displayInstitute}</p>
+                    <p className="mt-0.5 text-xs text-[#666666]">{displayInstitute}</p>
                 </div>
             </div>
 
@@ -441,7 +441,6 @@ function CodolioPanel() {
 }
 
 export function CodingJourney() {
-    const sectionRef = useRef(null);
     const prefersReducedMotion = useReducedMotion();
     const [activePlatform, setActivePlatform] = useState("github");
 
@@ -586,21 +585,15 @@ export function CodingJourney() {
 
     return (
         <section
-            ref={sectionRef}
             id="coding-journey"
             aria-labelledby="coding-journey-heading"
             className="coding-journey-section relative scroll-mt-24"
+            style={{ background: "#FAFBFD" }}
         >
-            <Separator />
-            <ScrollBackdropWord
-                word="CODING"
-                targetRef={sectionRef}
-                className="top-10"
-                sizeClass="text-[80px] sm:text-[148px] md:text-[210px] lg:text-[290px] xl:text-[350px]"
-            />
+            <Separator bgClass="bg-[#FAFBFD]" />
             <div className="coding-journey-inner relative z-10">
                 <header className="mx-auto max-w-2xl text-center">
-                    <SectionLabel>CODING JOURNEY</SectionLabel>
+                    <SectionLabel number="06">CODING JOURNEY</SectionLabel>
                     <h2
                         id="coding-journey-heading"
                         className="mt-5 font-display text-[clamp(30px,4vw,52px)] font-semibold leading-[1.12] tracking-[-0.035em] text-[#111111]"
