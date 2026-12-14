@@ -1,0 +1,112 @@
+{
+  "knowledge_base_name": "Gufran AI Knowledge Base",
+  "schema_version": "1.0.0",
+  "owner": "Gufran Ahmed",
+  "primary_professional_title": "Software Engineer",
+  "default_language": "en",
+  "documents": [
+    {
+      "path": "knowledge-base/achievements/achievements.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/achievements/certifications.json",
+      "format": "json"
+    },
+    {
+      "path": "knowledge-base/ai-behavior/conversation-examples.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/ai-behavior/system-instructions.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/education/academic-journey.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/education/education.json",
+      "format": "json"
+    },
+    {
+      "path": "knowledge-base/experience/internships.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/experience/leadership.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/faqs/faqs.json",
+      "format": "json"
+    },
+    {
+      "path": "knowledge-base/preferences/engineering-philosophy.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/preferences/interests.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/profile/biography.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/profile/career-goals.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/profile/personal-profile.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/profile/personality.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/projects/project-details-template.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/projects/projects.json",
+      "format": "json"
+    },
+    {
+      "path": "knowledge-base/technical/artificial-intelligence.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/technical/backend-engineering.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/technical/cloud-native.md",
+      "format": "markdown"
+    },
+    {
+      "path": "knowledge-base/technical/programming-skills.json",
+      "format": "json"
+    }
+  ],
+  "retrieval_guidance": {
+    "chunking": "Split Markdown by headings where possible; preserve heading context in each chunk.",
+    "recommended_chunk_size": "Approximately 300–700 tokens, adjusted to document structure.",
+    "overlap": "Small overlap where splitting long sections.",
+    "metadata_fields": [
+      "document_id",
+      "title",
+      "category",
+      "tags",
+      "verification_status",
+      "source_path",
+      "updated_at"
+    ],
+    "exclude_from_public_answers": [
+      "to_be_filled",
+      "private",
+      "not_for_public"
+    ]
+  }
+}
