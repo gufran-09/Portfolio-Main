@@ -1,0 +1,22 @@
+{
+  "last_reviewed": null,
+  "statuses": {
+    "verified": "Explicitly shared as a fact; still review before public release.",
+    "needs_confirmation": "Previously discussed, but current status or exact details need confirmation.",
+    "to_be_filled": "No reliable information is available yet.",
+    "time_sensitive": "Must be rechecked before being presented as current."
+  },
+  "high_priority_items_to_confirm": [
+    "Public GitHub, LinkedIn, LeetCode, GeeksForGeeks, Codolio, and portfolio URLs",
+    "Current CGPA and current semester",
+    "School score format and completion years",
+    "Exact internship dates, status, responsibilities, and deliverables",
+    "Exact individual role and contributions for every project",
+    "Which projects are deployed, in development, prototypes, or ideas",
+    "Verified skill proficiency levels",
+    "Public contact email or contact-page URL",
+    "AWS Student Builder Group current role, dates, and measurable outcomes",
+    "Exact certification names, completion status, and credential URLs"
+  ],
+  "publication_rule": "Do not publish or answer from placeholders. Require review for needs_confirmation items."
+}
