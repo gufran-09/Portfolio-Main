@@ -1,7 +1,6 @@
-import { useRef } from "react";
 import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
-import { EASE, InViewBlurLetters, ScrollBackdropWord, SectionLabel, Separator } from "./anim.jsx";
+import { EASE, InViewBlurLetters, SectionLabel, Separator } from "./anim.jsx";
 import { EDUCATION } from "../data/content.js";
 
 function EducationCard({ item, index }) {
@@ -12,33 +11,31 @@ function EducationCard({ item, index }) {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, ease: EASE, delay: index * 0.08 }}
             data-testid={`education-card-${item.id}`}
-            className={`flex h-full flex-col justify-between rounded-2xl border p-6 transition-all duration-300 md:hover:-translate-y-1 ${
+            className={`flex h-full flex-col justify-between rounded-[20px] p-6 transition-all duration-300 md:hover:-translate-y-1 ${
                 item.primary
-                    ? "border-[#0084FF]/30 bg-[#F8FBFF] shadow-[0_18px_46px_rgba(0,132,255,0.08)]"
-                    : "border-black/10 bg-white shadow-[0_12px_32px_rgba(0,0,0,0.05)]"
+                    ? "bg-[#F8FBFF] shadow-[0_14px_36px_rgba(0,132,255,0.07)]"
+                    : "bg-[#FAFBFD] shadow-[0_8px_24px_rgba(15,23,42,0.04)]"
             }`}
         >
             <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
-                        className={`inline-flex items-center rounded-lg border px-2.5 py-1 font-mono-label text-[11px] font-semibold tracking-[0.08em] ${
-                            item.primary
-                                ? "border-[#0084FF]/30 bg-[#EBF5FF] text-[#0084FF]"
-                                : "border-black/10 bg-[#FAFAFA] text-neutral-600"
+                        className={`font-mono-label text-xs font-semibold tracking-[0.1em] ${
+                            item.primary ? "text-[#0084FF]" : "text-neutral-400"
                         }`}
                     >
                         {item.monogram}
                     </span>
 
                     {item.status ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0084FF]/25 bg-[#EBF5FF] px-3 py-1 font-mono-label text-[10px] font-semibold uppercase tracking-[0.08em] text-[#0084FF]">
+                        <span className="inline-flex items-center gap-1.5 font-mono-label text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0084FF]">
                             <span className="h-1.5 w-1.5 rounded-full bg-[#0084FF]" />
                             {item.status}
                         </span>
                     ) : null}
 
                     {item.score ? (
-                        <span className="inline-flex items-center rounded-full border border-[#0084FF]/20 bg-[#F4F9FF] px-3 py-1 font-mono-label text-[11px] font-semibold text-[#0066CC]">
+                        <span className="font-mono-label text-xs font-semibold text-[#0066CC]">
                             {item.score} Academic Score
                         </span>
                     ) : null}
@@ -75,26 +72,17 @@ function EducationCard({ item, index }) {
 }
 
 export default function EducationSection() {
-    const sectionRef = useRef(null);
-
     return (
         <section
-            ref={sectionRef}
             id="education"
             aria-labelledby="education-heading"
             data-testid="education"
             className="relative scroll-mt-24 overflow-hidden bg-white"
         >
             <Separator />
-            <ScrollBackdropWord
-                word="EDUCATION"
-                targetRef={sectionRef}
-                className="top-12"
-                sizeClass="text-[68px] sm:text-[120px] md:text-[180px] lg:text-[240px] xl:text-[300px]"
-            />
             <div className="relative z-10 mx-auto max-w-[1320px] px-6 pb-16 pt-14 md:px-12 md:pb-24 md:pt-20">
                 <div className="text-center">
-                    <SectionLabel>EDUCATION</SectionLabel>
+                    <SectionLabel number="05">EDUCATION</SectionLabel>
                     <h2
                         id="education-heading"
                         className="mt-5 font-display text-[clamp(30px,4vw,52px)] font-semibold leading-[1.12] tracking-[-0.035em] text-[#111111]"
