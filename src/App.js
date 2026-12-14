@@ -2,11 +2,13 @@ import { Component, useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "@/App.css";
 import Loader from "@/components/Loader.jsx";
 import Navbar from "@/components/Navbar.jsx";
+import ScrollProgressNav from "@/components/ScrollProgressNav.jsx";
 import Hero from "@/components/Hero.jsx";
-import WhatIDo from "@/components/WhatIDo.jsx";
 import Projects from "@/components/Projects.jsx";
 import ProjectCaseStudy from "@/components/ProjectCaseStudy.jsx";
 import AboutMe from "@/components/AboutMe.jsx";
@@ -14,7 +16,7 @@ import Experience from "@/components/Experience.jsx";
 import EducationSection from "@/components/EducationSection.jsx";
 import Skills from "@/components/Skills.jsx";
 import CodingJourney from "@/components/CodingJourney.jsx";
-import BeyondTheCode from "@/components/BeyondTheCode.jsx";
+import AchievementsCredentials from "@/components/AchievementsCredentials.jsx";
 import Footer from "@/components/Footer.jsx";
 import GufranMascot from "@/components/ai/GufranMascot.jsx";
 
@@ -62,16 +64,16 @@ function HomePage({ loading }) {
     return (
         <>
             {!loading && <Navbar />}
+            {!loading && <ScrollProgressNav />}
             <main className="font-display bg-white text-[#1E1E1E] antialiased">
                 <Hero started={!loading} />
-                <WhatIDo />
-                <Projects />
                 <AboutMe />
                 <Experience />
+                <Projects />
                 <EducationSection />
-                <Skills />
                 <CodingJourney />
-                <BeyondTheCode />
+                <Skills />
+                <AchievementsCredentials />
                 <Footer />
             </main>
         </>
@@ -82,7 +84,9 @@ function App() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        gsap.registerPlugin(ScrollTrigger);
         const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+        lenis.on("scroll", ScrollTrigger.update);
         let raf;
         const loop = (t) => {
             lenis.raf(t);
@@ -91,6 +95,7 @@ function App() {
         raf = requestAnimationFrame(loop);
         return () => {
             cancelAnimationFrame(raf);
+            lenis.off("scroll", ScrollTrigger.update);
             lenis.destroy();
         };
     }, []);
