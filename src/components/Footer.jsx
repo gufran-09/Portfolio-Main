@@ -1,10 +1,22 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Download, Github, Linkedin } from "lucide-react";
 import { Cloud } from "./anim.jsx";
 import { PROFILE } from "../data/content.js";
 import ContactForm from "./ContactForm.jsx";
 
 export default function Footer() {
+    const prefersReducedMotion = useReducedMotion();
+    const bottomRef = useRef(null);
+    const { scrollYProgress } = useScroll({
+        target: bottomRef,
+        offset: ["start end", "end end"],
+    });
+
+    const leftCloudX = useTransform(scrollYProgress, [0, 1], [-140, 0]);
+    const rightCloudX = useTransform(scrollYProgress, [0, 1], [140, 0]);
+    const cloudOpacity = useTransform(scrollYProgress, [0, 0.75, 1], [0.15, 0.65, 0.85]);
+
     return (
         <footer
             id="contact"
@@ -71,7 +83,7 @@ export default function Footer() {
                                         rel="noreferrer"
                                         aria-label="GitHub Profile"
                                         data-testid="footer-github"
-                                        className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#111111] shadow-md transition-transform duration-300 hover:-translate-y-0.5"
+                                        className="ui-social-pill grid h-10 w-10 place-items-center rounded-full bg-white text-[#111111] shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                     >
                                         <Github size={17} />
                                     </a>
@@ -81,7 +93,7 @@ export default function Footer() {
                                         rel="noreferrer"
                                         aria-label="LinkedIn Profile"
                                         data-testid="footer-linkedin"
-                                        className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#111111] shadow-md transition-transform duration-300 hover:-translate-y-0.5"
+                                        className="ui-social-pill grid h-10 w-10 place-items-center rounded-full bg-white text-[#111111] shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                     >
                                         <Linkedin size={17} />
                                     </a>
@@ -91,7 +103,7 @@ export default function Footer() {
                                         rel="noreferrer"
                                         aria-label="X Profile"
                                         data-testid="footer-x"
-                                        className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#111111] shadow-md transition-transform duration-300 hover:-translate-y-0.5"
+                                        className="ui-social-pill grid h-10 w-10 place-items-center rounded-full bg-white text-[#111111] shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                     >
                                         <svg
                                             width="15"
@@ -109,9 +121,13 @@ export default function Footer() {
                                         rel="noreferrer"
                                         aria-label="Download Resume"
                                         data-testid="footer-resume"
-                                        className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-[#111111] shadow-md transition-transform duration-300 hover:-translate-y-0.5"
+                                        className="ui-btn-lift group inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-[#111111] shadow-md hover:text-[#0066CC] hover:shadow-[0_10px_24px_rgba(0,132,255,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                     >
-                                        <Download size={15} /> Resume
+                                        <Download
+                                            size={15}
+                                            className="transition-transform duration-200 group-hover:translate-y-0.5 motion-reduce:transition-none"
+                                        />{" "}
+                                        Resume
                                     </a>
                                 </div>
                             </div>
@@ -133,11 +149,38 @@ export default function Footer() {
             </div>
 
             <div
+                ref={bottomRef}
                 aria-hidden="true"
-                className="pointer-events-none relative w-full select-none overflow-hidden px-4 pb-2 text-center font-expanded text-[clamp(44px,13.2vw,200px)] font-extrabold leading-[0.9] tracking-[-0.02em]"
+                className="isolate pointer-events-none relative w-full select-none overflow-hidden px-4 pb-2 pt-4 text-center font-expanded text-[clamp(44px,13.2vw,200px)] font-extrabold leading-[0.9] tracking-[-0.02em]"
                 data-testid="footer-giant-name"
             >
-                <span className="inline-block bg-gradient-to-t from-white/10 via-white/30 to-white/55 bg-clip-text text-transparent">
+                {/* Left corner cloud sliding inward behind GUFRAN */}
+                <motion.img
+                    src="/images/project-cloud.png"
+                    alt=""
+                    loading="lazy"
+                    style={
+                        prefersReducedMotion
+                            ? { opacity: 0.85 }
+                            : { x: leftCloudX, opacity: cloudOpacity }
+                    }
+                    className="pointer-events-none absolute -left-8 bottom-10 z-0 w-[140px] object-contain sm:-left-6 sm:bottom-16 sm:w-[220px] md:bottom-24 md:w-[300px] lg:w-[360px]"
+                />
+
+                {/* Right corner cloud sliding inward behind GUFRAN */}
+                <motion.img
+                    src="/images/project-cloud.png"
+                    alt=""
+                    loading="lazy"
+                    style={
+                        prefersReducedMotion
+                            ? { opacity: 0.85 }
+                            : { x: rightCloudX, opacity: cloudOpacity }
+                    }
+                    className="pointer-events-none absolute -right-8 bottom-10 z-0 w-[140px] -scale-x-100 object-contain sm:-right-6 sm:bottom-16 sm:w-[220px] md:bottom-24 md:w-[300px] lg:w-[360px]"
+                />
+
+                <span className="relative z-20 inline-block bg-gradient-to-t from-white/30 via-white/55 to-white/85 bg-clip-text text-transparent drop-shadow-[0_4px_16px_rgba(0,65,145,0.22)]">
                     {PROFILE.firstName.toUpperCase()}
                 </span>
             </div>

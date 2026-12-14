@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { AlertCircle, Minus, RotateCcw, Send, X } from "lucide-react";
+import { AlertCircle, Minus, RotateCcw, Send, Square, X } from "lucide-react";
 import MascotCharacter from "./MascotCharacter.jsx";
 import ChatMessage from "./ChatMessage.jsx";
 import SuggestedQuestions from "./SuggestedQuestions.jsx";
@@ -13,6 +13,7 @@ export default function GufranChatWindow({
     errorMessage,
     mascotState,
     onSendMessage,
+    onStop,
     onRetry,
     onReset,
     onMinimize,
@@ -30,6 +31,14 @@ export default function GufranChatWindow({
     useEffect(() => {
         inputRef.current?.focus();
     }, []);
+
+    useEffect(() => {
+        const onEsc = (e) => {
+            if (e.key === "Escape") onClose?.();
+        };
+        window.addEventListener("keydown", onEsc);
+        return () => window.removeEventListener("keydown", onEsc);
+    }, [onClose]);
 
     // Lock background scroll on mobile modal viewpacks
     useEffect(() => {
@@ -140,7 +149,10 @@ export default function GufranChatWindow({
             </header>
 
             {/* Messages */}
-            <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+            <div
+                data-lenis-prevent
+                className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4"
+            >
                 {messages.map((msg) => (
                     <ChatMessage key={msg.id} message={msg} />
                 ))}
@@ -199,6 +211,7 @@ export default function GufranChatWindow({
                     <textarea
                         ref={inputRef}
                         rows={1}
+                        maxLength={1000}
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={handleKeyDown}
@@ -206,15 +219,32 @@ export default function GufranChatWindow({
                         aria-label="Message Gufran AI"
                         className="max-h-24 flex-1 resize-none bg-transparent px-2 py-1.5 text-sm text-[#111111] placeholder:text-[#888888] focus:outline-none"
                     />
-                    <button
-                        type="submit"
-                        disabled={!input.trim() || isSending}
-                        aria-label="Send message"
-                        className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#0084FF] text-white shadow-sm transition-colors hover:bg-[#0070E0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0084FF] disabled:cursor-not-allowed disabled:opacity-40"
-                    >
-                        <Send size={15} />
-                    </button>
+                    {isSending && onStop ? (
+                        <button
+                            type="button"
+                            onClick={onStop}
+                            aria-label="Stop generating"
+                            title="Stop generating"
+                            className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-neutral-200 text-[#111111] shadow-sm transition-colors hover:bg-neutral-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0084FF]"
+                        >
+                            <Square size={13} fill="currentColor" />
+                        </button>
+                    ) : (
+                        <button
+                            type="submit"
+                            disabled={!input.trim() || isSending}
+                            aria-label="Send message"
+                            className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#0084FF] text-white shadow-sm transition-colors hover:bg-[#0070E0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0084FF] disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                            <Send size={15} />
+                        </button>
+                    )}
                 </div>
+                {input.length > 800 && (
+                    <p className="mt-1 text-right font-mono-label text-[10px] text-neutral-400">
+                        {input.length} / 1000
+                    </p>
+                )}
             </form>
         </motion.section>
     );

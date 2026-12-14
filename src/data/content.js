@@ -17,8 +17,8 @@ export const PROFILE = {
     firstName: "Gufran",
     lastName: "Ahmed",
     title: "Software Engineer",
-    line1: "software",
-    line2: "engineer",
+    line1: "I build software",
+    line2: "that solves real problems.",
     eyebrow: "HEY, I'M GUFRAN",
     supporting:
         "Building practical software products, scalable web applications, and reliable digital experiences.",
@@ -117,6 +117,7 @@ export const EXPERIENCE = [
         org: "Flyout Tours LLC",
         loc: "Remote",
         icon: "plane",
+        logoSrc: "/assets/images/flyout-logo.png",
         overview:
             "Sole engineer building and maintaining a live production travel booking platform.",
         bullets: [

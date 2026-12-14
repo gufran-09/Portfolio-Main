@@ -1,7 +1,8 @@
-export default function TechLogo({ id, className = "h-5 w-5" }) {
+export default function TechLogo({ id, className = "h-7 w-7" }) {
     const props = {
-        className,
+        className: `shrink-0 object-contain ${className}`,
         viewBox: "0 0 24 24",
+        preserveAspectRatio: "xMidYMid meet",
         fill: "none",
         xmlns: "http://www.w3.org/2000/svg",
         "aria-hidden": true,
@@ -155,11 +156,12 @@ export default function TechLogo({ id, className = "h-5 w-5" }) {
 
         case "aws":
             return (
-                <svg {...props}>
-                    <path d="M6.2 14.5C9.5 17.1 14.6 17.3 18.5 14.7" stroke="#FF9900" strokeWidth="2.1" strokeLinecap="round" />
-                    <path d="M17.2 13.8L19.4 14.2L18.7 16.4" stroke="#FF9900" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M5.5 11.2L7 6.5L8.5 11.2M6 9.8H8M10.2 6.5L11.2 11.2L12.3 7.8L13.4 11.2L14.4 6.5M18.4 7.3C18 6.8 17.3 6.6 16.6 6.6C15.8 6.6 15.2 7 15.2 7.7C15.2 8.4 15.9 8.7 16.9 9C17.8 9.2 18.5 9.5 18.5 10.2C18.5 10.9 17.8 11.4 16.8 11.4C15.9 11.4 15.3 11.1 14.9 10.6" stroke="#232F3E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <img
+                    src="/assets/images/aws-logo.webp"
+                    alt=""
+                    aria-hidden="true"
+                    className={`${className} object-contain`}
+                />
             );
 
         case "docker":

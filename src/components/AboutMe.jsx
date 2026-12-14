@@ -14,7 +14,7 @@ const FOCUS_PILLARS = [
     {
         title: "Cloud & Infrastructure",
         tech: "AWS Lambda · API Gateway · Step Functions",
-        projectLabel: "Aegis Risk",
+        projectLabel: "Loan Sentry",
         to: "/projects/aegis-risk",
     },
     {
@@ -42,7 +42,7 @@ export default function AboutMe() {
             <Separator bgClass="bg-[#FAFBFD]" />
 
             <div className="relative z-10 mx-auto max-w-[1160px] px-6 pb-14 pt-12 md:px-10 md:pb-20 md:pt-16">
-                {/* Section label + refined opening statement */}
+                {/* Section label + opening statement */}
                 <SectionLabel number="02">About Me</SectionLabel>
 
                 <motion.div
@@ -80,7 +80,7 @@ export default function AboutMe() {
                         </div>
                     </motion.div>
 
-                    {/* Right: Heading, intro, philosophy, and compact 3-column engineering focus */}
+                    {/* Right: Intro, philosophy quote, and compact 3-column engineering focus */}
                     <motion.div
                         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -89,7 +89,6 @@ export default function AboutMe() {
                         data-testid="about-text"
                         className="min-w-0"
                     >
-
                         <p className="max-w-2xl text-[17px] font-normal leading-[1.7] text-[#374151] sm:text-[18px] lg:text-[19px]">
                             I&apos;m Gufran Ahmed, a 3rd year Computer Science and Engineering undergraduate at Vardhaman College of Engineering, Hyderabad. I focus on backend engineering, cloud-native systems, payment integrations, and practical AI applications built for real-world reliability.
                         </p>

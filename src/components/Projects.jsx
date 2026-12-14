@@ -1,10 +1,14 @@
+import { useState } from "react";
 import { Separator } from "./anim.jsx";
 import { PROJECTS } from "../data/projects.js";
 import CloudBackground from "./projects/CloudBackground.jsx";
 import ProjectsHeader from "./projects/ProjectsHeader.jsx";
 import FloatingProjectCard from "./projects/FloatingProjectCard.jsx";
+import ProjectDetailsModal from "./projects/ProjectDetailsModal.jsx";
 
 export default function Projects() {
+    const [selectedProject, setSelectedProject] = useState(null);
+
     return (
         <section
             id="work"
@@ -23,10 +27,16 @@ export default function Projects() {
                             key={project.num}
                             project={project}
                             index={index}
+                            onSelect={setSelectedProject}
                         />
                     ))}
                 </div>
             </div>
+
+            <ProjectDetailsModal
+                project={selectedProject}
+                onClose={() => setSelectedProject(null)}
+            />
         </section>
     );
 }

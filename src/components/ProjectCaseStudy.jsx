@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 import { PROJECTS } from "../data/projects.js";
@@ -25,10 +24,6 @@ function CaseBlock({ id, label, title, children }) {
 export default function ProjectCaseStudy() {
     const { slug } = useParams();
     const project = PROJECTS.find((p) => p.slug === slug);
-
-    useEffect(() => {
-        window.scrollTo({ top: 0, behavior: "instant" });
-    }, [slug]);
 
     if (!project) {
         return (

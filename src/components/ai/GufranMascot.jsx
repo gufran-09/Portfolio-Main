@@ -1,21 +1,42 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import MascotCharacter from "./MascotCharacter.jsx";
-import { buildGufranSystemPrompt } from "../../lib/ai/gufran-system-prompt.js";
 
 const GufranChatWindow = lazy(() => import("./GufranChatWindow.jsx"));
 
 const GREETING_SESSION_KEY = "gufran_ai_greeted";
-const CHAT_API_BASE = process.env.REACT_APP_CHAT_API_URL || "";
+const BEDROCK_API_URL = process.env.REACT_APP_GUFRAN_AI_API_URL || "";
+const CHAT_API_BASE = BEDROCK_API_URL || process.env.REACT_APP_CHAT_API_URL || "";
+const MAX_MESSAGE_LENGTH = 1000;
+
+function createConversationId() {
+    return `conv-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function formatTimeNow() {
+    try {
+        return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    } catch {
+        return "";
+    }
+}
+
+function trackOperationalEvent(event, meta = {}) {
+    try {
+        window.dispatchEvent(new CustomEvent("gufran_ai_event", { detail: { event, ...meta } }));
+    } catch {
+        // Ignore in non-browser test environments
+    }
+}
 
 const INITIAL_ASSISTANT_MESSAGE = {
     id: "welcome",
     role: "assistant",
     content:
-        "Hey! I'm **Gufran AI** — your interactive guide to Gufran's work, backend systems, cloud projects, and journey. What would you like to know?",
+        "Hey! I'm Gufran AI 👋\n\nI'm Gufran Ahmed's personal AI companion. I can tell you about his engineering journey, projects, technical skills and experience.\n\nWhat would you like to know?",
 };
 
-const INTERESTING_KEYWORDS = ["architecture", "distributed", "aws", "spring", "kafka", "ai", "hackathon", "flyout", "aegis"];
+const INTERESTING_KEYWORDS = ["architecture", "distributed", "aws", "spring", "kafka", "ai", "hackathon", "flyout", "loan sentry", "aegis"];
 
 export default function GufranMascot() {
     const prefersReducedMotion = useReducedMotion();
@@ -32,6 +53,8 @@ export default function GufranMascot() {
     const [lastPrompt, setLastPrompt] = useState(null);
 
     const stateTimerRef = useRef(null);
+    const abortControllerRef = useRef(null);
+    const conversationIdRef = useRef(createConversationId());
     const mountedRef = useRef(true);
 
     useEffect(() => {
@@ -39,13 +62,15 @@ export default function GufranMascot() {
         return () => {
             mountedRef.current = false;
             if (stateTimerRef.current) clearTimeout(stateTimerRef.current);
+            if (abortControllerRef.current) abortControllerRef.current.abort();
         };
     }, []);
 
     // Check backend AI service availability once
     useEffect(() => {
         let cancelled = false;
-        fetch(`${CHAT_API_BASE}/api/chat/health`)
+        const healthPath = BEDROCK_API_URL ? "/health" : "/api/chat/health";
+        fetch(`${CHAT_API_BASE}${healthPath}`)
             .then((r) => (r.ok ? r.json() : Promise.reject()))
             .then((data) => {
                 if (!cancelled) setServiceOnline(Boolean(data?.ok));
@@ -122,49 +147,170 @@ export default function GufranMascot() {
 
     const sendToBackend = useCallback(
         async (text, historyToSend) => {
+            const trimmed = String(text || "").trim();
+            if (!trimmed) return;
+            if (trimmed.length > MAX_MESSAGE_LENGTH) {
+                setErrorMessage(`Please keep your message under ${MAX_MESSAGE_LENGTH} characters.`);
+                return;
+            }
+
+            if (abortControllerRef.current) {
+                abortControllerRef.current.abort();
+            }
+            const controller = new AbortController();
+            abortControllerRef.current = controller;
+            const startedAt = Date.now();
+
             setIsSending(true);
             setErrorMessage(null);
             setMascotState("thinking");
+            trackOperationalEvent("message_submitted");
+
+            const payload = JSON.stringify({
+                conversationId: conversationIdRef.current,
+                message: trimmed,
+                history: historyToSend
+                    .filter((m) => m.id !== "welcome" && m.content)
+                    .slice(-8)
+                    .map((m) => ({
+                        role: m.role,
+                        content: m.content,
+                    })),
+            });
 
             try {
-                const response = await fetch(`${CHAT_API_BASE}/api/chat`, {
+                const primaryEndpoint = BEDROCK_API_URL ? "/chat" : "/api/chat/stream";
+                const streamResp = await fetch(`${CHAT_API_BASE}${primaryEndpoint}`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        message: text,
-                        history: historyToSend.slice(-8).map((m) => ({
-                            role: m.role,
-                            content: m.content,
-                        })),
-                        systemPrompt: buildGufranSystemPrompt(),
-                    }),
+                    body: payload,
+                    signal: controller.signal,
                 });
 
-                if (!response.ok) {
-                    const errBody = await response.json().catch(() => ({}));
-                    throw new Error(errBody?.detail || `Service error (${response.status})`);
+                const contentType = streamResp.headers?.get?.("content-type") || "";
+
+                if (streamResp.ok && contentType.includes("text/event-stream") && streamResp.body) {
+                    const assistantId = `a-${Date.now()}`;
+                    const ts = formatTimeNow();
+                    let accumulated = "";
+
+                    setServiceOnline(true);
+                    setMessages((prev) => [
+                        ...prev,
+                        { id: assistantId, role: "assistant", content: "", timestamp: ts },
+                    ]);
+
+                    const reader = streamResp.body.getReader();
+                    const decoder = new TextDecoder();
+                    let buffer = "";
+
+                    while (true) {
+                        const { value, done } = await reader.read();
+                        if (done) break;
+                        buffer += decoder.decode(value, { stream: true });
+                        const lines = buffer.split("\n");
+                        buffer = lines.pop() || "";
+
+                        for (const line of lines) {
+                            const cleanedLine = line.trim();
+                            if (!cleanedLine.startsWith("data:")) continue;
+                            const rawJson = cleanedLine.slice(5).trim();
+                            if (!rawJson) continue;
+                            let parsed;
+                            try {
+                                parsed = JSON.parse(rawJson);
+                            } catch {
+                                continue;
+                            }
+                            if (parsed.error) {
+                                throw new Error(parsed.error);
+                            }
+                            if (parsed.delta) {
+                                accumulated += parsed.delta;
+                                if (mountedRef.current) {
+                                    setMessages((prev) =>
+                                        prev.map((m) =>
+                                            m.id === assistantId ? { ...m, content: accumulated } : m
+                                        )
+                                    );
+                                }
+                            }
+                        }
+                    }
+
+                    if (!mountedRef.current) return;
+                    if (!accumulated.trim()) {
+                        throw new Error("No response received from Gufran AI. Please try again.");
+                    }
+
+                    trackOperationalEvent("response_success", { latencyMs: Date.now() - startedAt });
+                    const isInteresting = INTERESTING_KEYWORDS.some((kw) =>
+                        trimmed.toLowerCase().includes(kw)
+                    );
+                    setMascotState(isInteresting ? "happy" : "speaking");
+                    scheduleReturnToIdle(2600);
+                    return;
                 }
 
-                const data = await response.json();
+                // Fallback to standard JSON endpoint if SSE is unavailable
+                const jsonResp =
+                    streamResp.status === 404
+                        ? await fetch(`${CHAT_API_BASE}/api/chat`, {
+                              method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: payload,
+                              signal: controller.signal,
+                          })
+                        : streamResp;
+
+                const jsonType = jsonResp.headers?.get?.("content-type") || "";
+                if (!jsonResp.ok) {
+                    const errBody = jsonType.includes("application/json")
+                        ? await jsonResp.json().catch(() => ({}))
+                        : {};
+                    throw new Error(
+                        errBody?.detail || `Gufran AI service error (${jsonResp.status}).`
+                    );
+                }
+
+                if (!jsonType.includes("application/json")) {
+                    throw new Error(
+                        "Gufran AI backend is not reachable at this URL. Configure REACT_APP_CHAT_API_URL."
+                    );
+                }
+
+                const data = await jsonResp.json();
                 if (!mountedRef.current) return;
 
-                const replyText =
-                    data?.reply ||
-                    "I received your question, though I didn't get a full response back. Please try again!";
+                const replyText = data?.answer || data?.reply;
+                if (!replyText) {
+                    throw new Error("Empty response from Gufran AI. Please try again.");
+                }
 
                 setServiceOnline(true);
                 setMessages((prev) => [
                     ...prev,
-                    { id: `a-${Date.now()}`, role: "assistant", content: replyText },
+                    {
+                        id: `a-${Date.now()}`,
+                        role: "assistant",
+                        content: replyText,
+                        timestamp: formatTimeNow(),
+                    },
                 ]);
 
+                trackOperationalEvent("response_success", { latencyMs: Date.now() - startedAt });
                 const isInteresting = INTERESTING_KEYWORDS.some((kw) =>
-                    text.toLowerCase().includes(kw)
+                    trimmed.toLowerCase().includes(kw)
                 );
                 setMascotState(isInteresting ? "happy" : "speaking");
                 scheduleReturnToIdle(2600);
             } catch (err) {
+                if (err?.name === "AbortError") {
+                    if (mountedRef.current) setMascotState("idle");
+                    return;
+                }
                 if (!mountedRef.current) return;
+                trackOperationalEvent("response_error", { latencyMs: Date.now() - startedAt });
                 setServiceOnline(false);
                 setMascotState("error");
                 setErrorMessage(
@@ -172,20 +318,38 @@ export default function GufranMascot() {
                         "I couldn't reach the Gufran AI backend right now. Please try again."
                 );
             } finally {
+                if (abortControllerRef.current === controller) {
+                    abortControllerRef.current = null;
+                }
                 if (mountedRef.current) setIsSending(false);
             }
         },
         [scheduleReturnToIdle]
     );
 
+    const handleStop = useCallback(() => {
+        if (abortControllerRef.current) {
+            abortControllerRef.current.abort();
+            abortControllerRef.current = null;
+        }
+        setIsSending(false);
+        setMascotState("idle");
+    }, []);
+
     const handleSendMessage = useCallback(
         (text) => {
-            if (isSending) return;
-            const userMsg = { id: `u-${Date.now()}`, role: "user", content: text };
+            const trimmed = String(text || "").trim();
+            if (!trimmed || isSending) return;
+            const userMsg = {
+                id: `u-${Date.now()}`,
+                role: "user",
+                content: trimmed,
+                timestamp: formatTimeNow(),
+            };
             const nextHistory = [...messages, userMsg];
             setMessages(nextHistory);
-            setLastPrompt(text);
-            sendToBackend(text, nextHistory);
+            setLastPrompt(trimmed);
+            sendToBackend(trimmed, messages);
         },
         [isSending, messages, sendToBackend]
     );
@@ -196,6 +360,12 @@ export default function GufranMascot() {
     }, [lastPrompt, isSending, messages, sendToBackend]);
 
     const handleReset = useCallback(() => {
+        if (abortControllerRef.current) {
+            abortControllerRef.current.abort();
+            abortControllerRef.current = null;
+        }
+        conversationIdRef.current = createConversationId();
+        setIsSending(false);
         setMessages([INITIAL_ASSISTANT_MESSAGE]);
         setErrorMessage(null);
         setLastPrompt(null);
@@ -211,6 +381,7 @@ export default function GufranMascot() {
                 if (mountedRef.current) setMascotState("idle");
             }, 600);
         } else {
+            trackOperationalEvent("chat_opened");
             setMascotState("happy");
             setChatOpen(true);
             scheduleReturnToIdle(1200);
@@ -242,6 +413,7 @@ export default function GufranMascot() {
                             errorMessage={errorMessage}
                             mascotState={mascotState}
                             onSendMessage={handleSendMessage}
+                            onStop={handleStop}
                             onRetry={handleRetry}
                             onReset={handleReset}
                             onMinimize={() => {
@@ -270,7 +442,7 @@ export default function GufranMascot() {
                             transition={{ duration: 0.18 }}
                             className="pointer-events-none max-w-[230px] rounded-2xl rounded-br-sm border border-[#DCEEFF] bg-white px-3.5 py-2 text-xs font-medium text-[#111111] shadow-[0_12px_30px_rgba(0,132,255,0.16)]"
                         >
-                            {bubbleText || "Talk to me!"}
+                            {bubbleText || "Chat with Gufran AI"}
                         </motion.div>
                     )}
                 </AnimatePresence>

@@ -45,11 +45,11 @@ export default function Hero({ started }) {
                         👋 Hey, I&apos;m <span className="font-semibold">{PROFILE.firstName}</span>
                     </motion.p>
 
-                    <h1 className="mt-3 max-w-4xl text-white md:mt-4" data-testid="hero-title">
-                        <span className="block font-display font-medium leading-[0.84] tracking-[-0.05em] text-[clamp(58px,11.5vw,164px)] drop-shadow-sm">
+                    <h1 className="mt-3 max-w-2xl text-white md:mt-4 md:max-w-[64%]" data-testid="hero-title">
+                        <span className="block font-display font-medium leading-[0.96] tracking-[-0.04em] text-[clamp(40px,6.6vw,96px)] drop-shadow-sm">
                             <BlurLetters text={PROFILE.line1} started={started} delay={0.2} />
                         </span>
-                        <span className="block -mt-2 pl-[12%] font-hand font-medium leading-[0.7] tracking-[-0.03em] text-[clamp(72px,13vw,200px)] drop-shadow-sm md:-mt-4">
+                        <span className="mt-1 block pl-[4%] font-hand font-medium leading-[0.92] tracking-[-0.02em] text-[clamp(42px,7vw,106px)] drop-shadow-sm sm:pl-[8%]">
                             <BlurLetters text={PROFILE.line2} started={started} delay={0.5} />
                         </span>
                     </h1>

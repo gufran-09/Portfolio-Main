@@ -1,5 +1,5 @@
-import { Component, useEffect, useState } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { Component, useEffect, useRef, useState } from "react";
+import { BrowserRouter, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -45,18 +45,156 @@ class ErrorBoundary extends Component {
     }
 }
 
-function ScrollManager() {
+const SCROLL_STORAGE_KEY = "portfolio_scroll_positions";
+
+function readSavedScrollMap() {
+    try {
+        const raw = window.sessionStorage.getItem(SCROLL_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+    } catch {
+        return {};
+    }
+}
+
+function saveScrollPosition(pathname, y) {
+    try {
+        const map = readSavedScrollMap();
+        map[pathname] = Math.max(0, Math.round(y));
+        window.sessionStorage.setItem(SCROLL_STORAGE_KEY, JSON.stringify(map));
+    } catch {
+        // Ignore storage quota or private mode errors
+    }
+}
+
+function getInitialNavigationType() {
+    try {
+        const navEntry = window.performance?.getEntriesByType?.("navigation")?.[0];
+        return navEntry?.type || "navigate";
+    } catch {
+        return "navigate";
+    }
+}
+
+function ScrollManager({ loading, lenisRef }) {
     const { pathname, hash } = useLocation();
+    const navigationType = useNavigationType();
+    const isInitialMountRef = useRef(true);
+    const prevPathnameRef = useRef(pathname);
+    const initialNavTypeRef = useRef(getInitialNavigationType());
+    const restoringRef = useRef(false);
+
+    // Persist current route scroll position on scroll (throttled) and pagehide
     useEffect(() => {
+        if (loading) return undefined;
+
+        let timer = null;
+        const persist = () => {
+            saveScrollPosition(pathname, window.scrollY || window.pageYOffset || 0);
+        };
+
+        const onScroll = () => {
+            if (restoringRef.current) return;
+            if (timer !== null) return;
+            timer = window.setTimeout(() => {
+                timer = null;
+                persist();
+            }, 250);
+        };
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("pagehide", persist);
+        window.addEventListener("beforeunload", persist);
+
+        return () => {
+            if (timer !== null) window.clearTimeout(timer);
+            window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("pagehide", persist);
+            window.removeEventListener("beforeunload", persist);
+        };
+    }, [loading, pathname]);
+
+    // Handle initial reload/back_forward restoration, hash navigation, and route changes
+    useEffect(() => {
+        if (loading) return undefined;
+
+        const applyScroll = (targetY) => {
+            if (lenisRef.current) {
+                lenisRef.current.scrollTo(targetY, { immediate: true, force: true });
+            }
+            window.scrollTo({ top: targetY, behavior: "instant" });
+        };
+
         if (hash) {
             const target = document.querySelector(hash);
             if (target) {
-                setTimeout(() => target.scrollIntoView({ behavior: "smooth" }), 80);
-                return;
+                const hashTimer = window.setTimeout(() => {
+                    target.scrollIntoView({ behavior: "smooth" });
+                }, 80);
+                isInitialMountRef.current = false;
+                prevPathnameRef.current = pathname;
+                return () => window.clearTimeout(hashTimer);
             }
         }
-        window.scrollTo({ top: 0, behavior: "instant" });
-    }, [pathname, hash]);
+
+        const isInitial = isInitialMountRef.current;
+        const routeChanged = prevPathnameRef.current !== pathname;
+        isInitialMountRef.current = false;
+        prevPathnameRef.current = pathname;
+
+        const shouldRestoreOnInitial =
+            isInitial &&
+            (initialNavTypeRef.current === "reload" ||
+                initialNavTypeRef.current === "back_forward");
+        const shouldRestoreOnPop = !isInitial && routeChanged && navigationType === "POP";
+
+        if (shouldRestoreOnInitial || shouldRestoreOnPop) {
+            const savedMap = readSavedScrollMap();
+            const savedY = Number(savedMap[pathname] || 0);
+
+            if (savedY > 0) {
+                restoringRef.current = true;
+                let userInteracted = false;
+                const cancelFollowUp = () => {
+                    userInteracted = true;
+                    restoringRef.current = false;
+                };
+
+                window.addEventListener("wheel", cancelFollowUp, { passive: true, once: true });
+                window.addEventListener("touchstart", cancelFollowUp, { passive: true, once: true });
+                window.addEventListener("keydown", cancelFollowUp, { once: true });
+
+                const rafId = window.requestAnimationFrame(() => {
+                    ScrollTrigger.refresh();
+                    applyScroll(savedY);
+                });
+
+                const settleTimer = window.setTimeout(() => {
+                    if (!userInteracted) {
+                        ScrollTrigger.refresh();
+                        applyScroll(savedY);
+                    }
+                    restoringRef.current = false;
+                }, 180);
+
+                return () => {
+                    window.cancelAnimationFrame(rafId);
+                    window.clearTimeout(settleTimer);
+                    window.removeEventListener("wheel", cancelFollowUp);
+                    window.removeEventListener("touchstart", cancelFollowUp);
+                    window.removeEventListener("keydown", cancelFollowUp);
+                    restoringRef.current = false;
+                };
+            }
+            return undefined;
+        }
+
+        if (routeChanged && navigationType !== "POP") {
+            applyScroll(0);
+        }
+
+        return undefined;
+    }, [loading, pathname, hash, navigationType, lenisRef]);
+
     return null;
 }
 
@@ -82,10 +220,12 @@ function HomePage({ loading }) {
 
 function App() {
     const [loading, setLoading] = useState(true);
+    const lenisRef = useRef(null);
 
     useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
         const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+        lenisRef.current = lenis;
         lenis.on("scroll", ScrollTrigger.update);
         let raf;
         const loop = (t) => {
@@ -97,6 +237,7 @@ function App() {
             cancelAnimationFrame(raf);
             lenis.off("scroll", ScrollTrigger.update);
             lenis.destroy();
+            lenisRef.current = null;
         };
     }, []);
 
@@ -110,7 +251,7 @@ function App() {
     return (
         <ErrorBoundary>
             <BrowserRouter>
-                <ScrollManager />
+                <ScrollManager loading={loading} lenisRef={lenisRef} />
                 <AnimatePresence>{loading && <Loader onDone={() => setLoading(false)} />}</AnimatePresence>
                 <Routes>
                     <Route path="/" element={<HomePage loading={loading} />} />

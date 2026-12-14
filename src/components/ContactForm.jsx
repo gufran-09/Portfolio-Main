@@ -94,7 +94,7 @@ export default function ContactForm() {
     };
 
     const inputClass =
-        "w-full rounded-xl border border-white/25 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/60 backdrop-blur-md transition-colors focus:border-white focus:bg-white/15 focus:outline-none";
+        "w-full rounded-xl border border-white/25 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/65 backdrop-blur-md transition-all duration-200 hover:border-white/40 focus:border-[#93C5FD] focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-[#0084FF]/30";
 
     return (
         <form
@@ -229,7 +229,7 @@ export default function ContactForm() {
                     type="submit"
                     disabled={status === "submitting"}
                     data-testid="contact-submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#111111] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-60"
+                    className="ui-btn-lift group inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#111111] shadow-lg hover:bg-white/95 hover:shadow-[0_12px_28px_rgba(0,65,145,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-60"
                 >
                     {status === "submitting" ? (
                         <>
@@ -238,7 +238,10 @@ export default function ContactForm() {
                         </>
                     ) : (
                         <>
-                            <Send size={15} />
+                            <Send
+                                size={15}
+                                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                            />
                             Send Message
                         </>
                     )}

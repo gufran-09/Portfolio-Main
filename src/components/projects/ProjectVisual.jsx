@@ -40,7 +40,7 @@ function AegisIllustration({ className = "" }) {
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             className={`h-full w-full ${className}`}
-            aria-label="Aegis Risk explainable AI scoring illustration"
+            aria-label="Loan Sentry explainable AI scoring illustration"
         >
             <rect width="160" height="160" rx="20" fill="url(#aegisBg)" />
             <defs>
@@ -144,11 +144,68 @@ function CateringIllustration({ className = "" }) {
     );
 }
 
+function VaaniIllustration({ className = "" }) {
+    return (
+        <svg
+            viewBox="0 0 160 160"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className={`h-full w-full ${className}`}
+            aria-label="Vaani Voice Agent conversational ordering illustration"
+        >
+            <rect width="160" height="160" rx="20" fill="url(#vaaniBg)" />
+            <defs>
+                <linearGradient id="vaaniBg" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#EFF6FF" />
+                    <stop offset="100%" stopColor="#DCEBFF" />
+                </linearGradient>
+            </defs>
+            <rect x="24" y="28" width="112" height="104" rx="16" fill="#FFFFFF" stroke="#CFE3FC" strokeWidth="1.5" />
+            <rect x="44" y="64" width="8" height="32" rx="4" fill="#93C5FD" />
+            <rect x="60" y="50" width="8" height="60" rx="4" fill="#2563EB" />
+            <rect x="76" y="42" width="8" height="76" rx="4" fill="#0084FF" />
+            <rect x="92" y="54" width="8" height="52" rx="4" fill="#2563EB" />
+            <rect x="108" y="68" width="8" height="24" rx="4" fill="#93C5FD" />
+        </svg>
+    );
+}
+
+function CollegeFaqIllustration({ className = "" }) {
+    return (
+        <svg
+            viewBox="0 0 160 160"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className={`h-full w-full ${className}`}
+            aria-label="College FAQ Assistant RAG chatbot illustration"
+        >
+            <rect width="160" height="160" rx="20" fill="url(#faqBg)" />
+            <defs>
+                <linearGradient id="faqBg" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#EFF6FF" />
+                    <stop offset="100%" stopColor="#DCEBFF" />
+                </linearGradient>
+            </defs>
+            <rect x="22" y="24" width="76" height="92" rx="12" fill="#FFFFFF" stroke="#CFE3FC" strokeWidth="1.5" />
+            <rect x="34" y="40" width="44" height="6" rx="3" fill="#2563EB" />
+            <rect x="34" y="54" width="52" height="5" rx="2.5" fill="#CBD5E1" />
+            <rect x="34" y="66" width="48" height="5" rx="2.5" fill="#E2E8F0" />
+            <rect x="34" y="78" width="38" height="5" rx="2.5" fill="#E2E8F0" />
+            <rect x="64" y="74" width="74" height="58" rx="14" fill="#2563EB" />
+            <rect x="78" y="92" width="46" height="6" rx="3" fill="#FFFFFF" />
+            <rect x="78" y="105" width="32" height="6" rx="3" fill="#BFDBFE" />
+        </svg>
+    );
+}
+
 const ILLUSTRATION_MAP = {
     "flyout-tours": FlyoutIllustration,
     "aegis-risk": AegisIllustration,
+    "cortex-flow": AgentAscendIllustration,
     "agent-ascend": AgentAscendIllustration,
     "cloud-catering": CateringIllustration,
+    "vaani-voice-agent": VaaniIllustration,
+    "college-faq-assistant": CollegeFaqIllustration,
 };
 
 export default function ProjectVisual({ project, className = "" }) {

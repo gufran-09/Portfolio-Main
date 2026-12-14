@@ -24,3 +24,14 @@ yarn-error.log*
 
 # local metadata
 .emergent/
+
+# python & backend secrets
+.env
+backend/.env
+backend/.venv/
+**/__pycache__/
+*.pyc
+gufran-ai-backend/node_modules/
+gufran-ai-backend/dist/
+infrastructure/node_modules/
+infrastructure/cdk.out/

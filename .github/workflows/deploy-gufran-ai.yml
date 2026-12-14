@@ -1,0 +1,71 @@
+name: Deploy Gufran AI Backend
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: Deployment stage (dev or prod)
+        required: true
+        default: prod
+        type: choice
+        options:
+          - dev
+          - prod
+  pull_request:
+    paths:
+      - "gufran-ai-backend/**"
+      - "infrastructure/**"
+      - "gufran-ai-knowledge-base/**"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  test-and-synth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Test gufran-ai-backend
+        working-directory: gufran-ai-backend
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+
+      - name: Test and synth CDK stack
+        working-directory: infrastructure
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npx cdk synth --context stage=${{ github.event.inputs.stage || 'prod' }}
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test-and-synth
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_CDK_DEPLOY_ROLE_ARN }}
+          aws-region: ap-south-1
+
+      - name: Install dependencies
+        run: |
+          cd gufran-ai-backend && npm ci
+          cd ../infrastructure && npm ci
+
+      - name: Deploy GufranAiStack
+        working-directory: infrastructure
+        run: npx cdk deploy --require-approval never --context stage=${{ github.event.inputs.stage }}

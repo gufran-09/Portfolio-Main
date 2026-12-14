@@ -61,16 +61,22 @@ export default function Skills() {
                                         </span>
                                     </div>
 
-                                    <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-2 xl:grid-cols-3">
+                                    <div
+                                        className={`mt-5 grid gap-2.5 ${
+                                            group.featured
+                                                ? "grid-cols-1 sm:grid-cols-2 xl:grid-cols-3"
+                                                : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
+                                        }`}
+                                    >
                                         {group.items.map((item) => (
                                             <div
                                                 key={item.id}
-                                                className="group flex items-center gap-2.5 rounded-xl bg-white/90 px-3 py-2.5 shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_8px_20px_rgba(0,132,255,0.10)]"
+                                                className="group flex min-h-[54px] min-w-0 items-center gap-2.5 overflow-hidden rounded-xl border border-[#EAEFF5] bg-white px-3 py-2.5 shadow-[0_2px_8px_rgba(15,23,42,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#60A5FA]/70 hover:shadow-[0_10px_24px_rgba(0,132,255,0.10)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                                             >
-                                                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#FAFAFA] transition-transform duration-200 group-hover:scale-110 group-hover:bg-white">
-                                                    <TechLogo id={item.id} className="h-4.5 w-4.5" />
+                                                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#F8FAFC] p-1 transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+                                                    <TechLogo id={item.id} className="h-7 w-7" />
                                                 </span>
-                                                <span className="truncate text-sm font-medium text-[#111111]">
+                                                <span className="min-w-0 flex-1 break-words text-[13.5px] font-semibold leading-snug text-[#111827]">
                                                     {item.name}
                                                 </span>
                                             </div>

@@ -1,0 +1,21 @@
+{
+  "name": "gufran-ai-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serverless RAG + Amazon Bedrock backend for Gufran AI",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start:local": "npm run build && node dist/local-server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.900.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.148",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

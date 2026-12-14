@@ -59,7 +59,7 @@ export const GUFRAN_KNOWLEDGE = {
                 "A catering and subscription meal-kit platform (FreshTiffin) built with Next.js, TypeScript, Supabase, and Stripe Checkout, featuring webhook-driven order fulfillment, authentication, an admin dashboard, and Row-Level Security.",
         },
         {
-            name: "Aegis Risk",
+            name: "Loan Sentry",
             status: "Completed",
             summary:
                 "An AI-powered credit risk prediction system using XGBoost trained on 255K loan records (0.71 AUC-ROC) with TreeSHAP explainability, served serverless via AWS Lambda, API Gateway, and Step Functions.",
@@ -123,8 +123,7 @@ export const GUFRAN_KNOWLEDGE = {
 };
 
 export const SUGGESTED_QUESTIONS = [
-    "Who is Gufran?",
-    "What does he specialize in?",
+    "Who is Gufran? What does he specialize in?",
     "Tell me about his projects.",
     "What is his experience with AWS?",
     "Why is he interested in backend engineering?",
