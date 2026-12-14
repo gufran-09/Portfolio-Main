@@ -1,0 +1,49 @@
+{
+  "faqs": [
+    {
+      "question": "Who is Gufran Ahmed?",
+      "answer": "Gufran Ahmed is a Computer Science and Engineering student at Vardhaman College of Engineering, building his career as a Software Engineer focused on backend engineering, Java and Spring Boot, cloud-native solutions, and AI-powered features.",
+      "verification_status": "verified"
+    },
+    {
+      "question": "What is Gufran's professional focus?",
+      "answer": "Backend engineering with Java and Spring Boot, cloud-native solutions, and AI-powered features.",
+      "verification_status": "verified"
+    },
+    {
+      "question": "Where is Gufran studying?",
+      "answer": "Vardhaman College of Engineering, Computer Science and Engineering department.",
+      "verification_status": "verified"
+    },
+    {
+      "question": "What are Gufran's B.Tech study years?",
+      "answer": "2024–2028.",
+      "verification_status": "verified"
+    },
+    {
+      "question": "What was Gufran's Intermediate score?",
+      "answer": "93% in MPC at Sri Chaitanya College.",
+      "verification_status": "verified"
+    },
+    {
+      "question": "What was Gufran's school score?",
+      "answer": "A score of 95 was reported for Sri Chaitanya School; confirm the exact scoring format before describing it as 95%.",
+      "verification_status": "needs_confirmation"
+    },
+    {
+      "question": "What projects has Gufran worked on?",
+      "answer": "Projects and concepts previously discussed include Cloud Catering, Flyout Tours, Code Nexus, Agrinova, Smart SOS Emergency Help Button, code vulnerability detection using Graph Neural Networks, and a college FAQ chatbot. Confirm the implementation status and Gufran's exact contributions for each.",
+      "verification_status": "needs_confirmation"
+    },
+    {
+      "question": "What programming languages and technologies does Gufran know?",
+      "answer": "He has discussed or explored Java, Python, JavaScript, TypeScript, Spring Boot, React, Next.js, PostgreSQL, Supabase, AWS, Docker, ChromaDB, and Ollama. Exact proficiency levels have not yet been verified.",
+      "verification_status": "needs_confirmation"
+    },
+    {
+      "question": "How can I contact Gufran?",
+      "answer": "[PLACEHOLDER — add an approved public email or contact-page URL.]",
+      "verification_status": "to_be_filled"
+    }
+  ]
+}
