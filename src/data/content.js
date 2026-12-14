@@ -8,6 +8,7 @@ export const IMAGES = {
     aegis: PROJECT_IMAGES.aegis,
     agentAscend: PROJECT_IMAGES.agentAscend,
     desk: "/assets/images/desk.jpeg",
+    about: "/assets/images/about-gufran-v4.jpg",
 };
 
 export { PROJECTS };
@@ -53,56 +54,144 @@ export const STATS = [
     },
 ];
 
-export const ABOUT_PARAGRAPHS = [
-    "I'm Gufran Ahmed, a Computer Science and Engineering undergraduate at Vardhaman College of Engineering, passionate about software engineering and building technology that solves real-world problems.",
-    "My primary focus is backend engineering — designing robust APIs, developing scalable services, managing databases, and understanding how distributed systems operate in production. I enjoy working with Java and Spring Boot to build reliable backend applications with clean architecture and maintainable code.",
-    "I'm particularly interested in cloud-native engineering and modern infrastructure. From deploying applications on AWS to working with Docker, containerization, and distributed architectures, I enjoy understanding what makes software reliable, scalable, and production-ready.",
-    "I'm also exploring the intersection of backend engineering and artificial intelligence, building applications that integrate AI capabilities into practical software solutions.",
-    "Beyond development, I enjoy exploring system design, contributing to technical communities, solving algorithmic problems, and continuously strengthening my engineering fundamentals.",
-];
+export const ABOUT_PROFILE = {
+    intro:
+        "I'm Gufran Ahmed, a Computer Science and Engineering undergraduate at Vardhaman College of Engineering, Hyderabad. I focus on building reliable, production-oriented software systems, backend services, cloud infrastructure, and practical AI solutions.",
+    pillars: [
+        {
+            title: "Backend Engineering",
+            desc: "Designing clean REST APIs, Java & Spring Boot services, PostgreSQL schemas, and idempotent payment workflows.",
+        },
+        {
+            title: "Cloud & Infrastructure",
+            desc: "Deploying serverless and containerized workloads with AWS (Lambda, API Gateway, Step Functions), Docker, and Cloudflare.",
+        },
+        {
+            title: "AI Engineering",
+            desc: "Integrating practical AI into software — from TreeSHAP-explained credit models to multi-model orchestration.",
+        },
+    ],
+    principles: [
+        "Write maintainable code with clear boundaries and predictable failure handling.",
+        "Verify critical state transitions (such as webhooks and auth) before mutating data.",
+        "Learn by shipping real systems and measuring how they behave in production.",
+    ],
+    journey: [
+        { period: "2024 – 2028", label: "B.Tech CSE · Vardhaman College of Engineering (CGPA 8.75/10)" },
+        { period: "Jan '26 – Present", label: "Software Engineer (Part-Time) · Flyout Tours LLC" },
+        { period: "Jul '26 – Present", label: "AWS Student Builder Group Leader · VCE Hyderabad" },
+        { period: "Aug '26 – Present", label: "Freelance Software Engineer · FreshTiffin" },
+    ],
+    community:
+        "I lead the AWS Student Builder Group at Vardhaman College of Engineering — organizing hands-on cloud workshops, coordinating our student core team, and helping peers prepare for AWS certifications.",
+    credentials: [
+        {
+            title: "AWS Certified Cloud Practitioner",
+            detail: "Scored 100%",
+            url: "", // TODO: Add verified Credly badge URL
+        },
+        {
+            title: "Oracle Agentic AI Certified Foundations Associate",
+            detail: "Oracle Credential",
+            url: "", // TODO: Add verified Oracle credential URL
+        },
+        {
+            title: "NPTEL Programming in Java (2025)",
+            detail: "Scored 94%",
+            url: "", // TODO: Add verified NPTEL certificate URL
+        },
+    ],
+};
 
 export const ABOUT_GOAL =
     "My goal is simple: to become an engineer who can design, build, and scale intelligent software systems.";
 
 export const EXPERIENCE_INTRO =
-    "Hands-on software engineering across production web platforms, cloud community leadership, and Computer Science fundamentals.";
+    "Hands-on software engineering across production web platforms, freelance client delivery, and cloud community leadership.";
 
 export const EXPERIENCE = [
     {
         period: "Jan '26 — Present",
+        category: "Part-Time Engineering",
         role: "Software Engineer (Part-Time)",
         org: "Flyout Tours LLC",
         loc: "Remote",
         icon: "plane",
+        overview:
+            "Sole engineer building and maintaining a live production travel booking platform.",
         bullets: [
             "Integrated three payment gateways (Ziina, Tabby, Tamara) with HMAC-SHA256 webhook verification and idempotent event handling.",
-            "Built and maintained booking workflows, authentication, and 20+ REST API routes for a production platform serving 4,700+ active users.",
-            "Designed and maintained PostgreSQL database structures with Row-Level Security and transactional workflows.",
+            "Built and maintained booking workflows, authentication, and 20+ REST API routes.",
+            "Designed and maintained a 15+ table PostgreSQL schema with Row-Level Security, full-text search, and RBAC.",
+        ],
+        outcomes: [
+            "4,700+ active users served in production",
+            "23K+ tracked platform events",
+        ],
+        techItems: [
+            { id: "nextjs", name: "Next.js" },
+            { id: "react", name: "React" },
+            { id: "typescript", name: "TypeScript" },
+            { id: "postgresql", name: "PostgreSQL" },
+            { id: "supabase", name: "Supabase" },
+        ],
+        evidence: [
+            { type: "github", label: "Platform Repository", url: "https://github.com/gufran-09/flyout-tours-hub" },
+            // TODO: Add verified internship/employment letter URL if available
         ],
         stack: "Next.js · React · TypeScript · PostgreSQL · Supabase",
     },
     {
         period: "Aug '26 — Present",
+        category: "Freelance",
         role: "Freelance Software Engineer",
         org: "FreshTiffin",
         loc: "Remote",
         icon: "utensils",
+        overview:
+            "Engineered core subscription, checkout, and admin workflows for a US-based meal-kit platform.",
         bullets: [
-            "Built core workflows for a live subscription meal-kit platform, including Stripe Checkout and webhook-driven order fulfillment.",
+            "Integrated Stripe Checkout with webhook-driven payment and order fulfillment workflows.",
             "Implemented secure authentication, subscription and order management, and an authenticated admin dashboard.",
-            "Configured database security and Row-Level Security policies for multi-role access.",
+            "Configured Supabase Row-Level Security policies for multi-role data isolation.",
+        ],
+        outcomes: [
+            "End-to-end subscription & order fulfillment running in production",
+        ],
+        techItems: [
+            { id: "nextjs", name: "Next.js" },
+            { id: "typescript", name: "TypeScript" },
+            { id: "supabase", name: "Supabase" },
+            { id: "postgresql", name: "PostgreSQL" },
+        ],
+        evidence: [
+            // TODO: Add FreshTiffin live URL or client reference when public
         ],
         stack: "Next.js · TypeScript · Supabase · Stripe",
     },
     {
         period: "Jul '26 — Present",
+        category: "Community Leadership",
+        logoId: "aws",
         role: "AWS Student Builder Group Leader",
         org: "Vardhaman College of Engineering",
         loc: "Hyderabad",
         icon: "cloud",
+        overview:
+            "Leading student cloud education, hands-on AWS workshops, and core team coordination on campus.",
         bullets: [
             "Lead the AWS Student Builder Group, organizing hands-on cloud workshops and technical sessions.",
             "Coordinate the student core team and help peers explore cloud technologies and AWS certification paths.",
+        ],
+        outcomes: [
+            "1-year leadership term guiding campus cloud initiatives",
+        ],
+        techItems: [
+            { id: "aws", name: "AWS" },
+            { id: "docker", name: "Docker" },
+        ],
+        evidence: [
+            // TODO: Add official AWS Student Builder Group / campus event link
         ],
         stack: "AWS Cloud · Community Leadership",
     },
